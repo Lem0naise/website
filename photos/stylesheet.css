@@ -27,8 +27,31 @@
 }
 
 /* Featured photos section */
-.featured-photos h2 {
-    margin-bottom: 0;
+#photo-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 5px 0 0;
+    color: var(--accent);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#photo-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+    #photo-title {
+        font-size: 28px;
+    }
 }
 
 .photos-grid {
@@ -127,10 +150,6 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-#photo-title {
-    margin-top: 5px;
-}
-
 .flickr-link .project-icon {
     width: 20px;
     height: 20px;
@@ -167,11 +186,6 @@
 
 /* Responsive design */
 @media (min-width: 768px) {
-
-    /* Featured photos section */
-    .featured-photos h2 {
-        margin-bottom: 0rem;
-    }
 
     .photo-intro {
         font-size: 16px;
