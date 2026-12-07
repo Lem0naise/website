@@ -8,7 +8,7 @@
 	<meta charset="UTF-8">
 	<link rel="preload" href="/fonts/syne-mono-v15-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 	<title>Portfolio - Indigo Nolan | Web Apps, Games & Tools</title>
-	<link rel="stylesheet" href="/stylesheet.css?version=0.17">
+	<link rel="stylesheet" href="/stylesheet.css?version=0.18">
 	<link rel="icon" type="image/x-icon" href="../favicon.ico">
 	<link rel="canonical" href="https://indigo.spot/portfolio/">
 	<meta name="description"
@@ -87,7 +87,7 @@
 			<a class="logo" href='../'>Indigo Nolan</a>
 			<nav id="menu" aria-label="Primary">
 				<a href="../" class="tab">Home</a>
-				<a href="./" class="tab active">Projects</a>
+				<a href="./" class="tab active" aria-current="page">Projects</a>
 				<a href="../blog" class="tab">Blog</a>
 				<button type="button" class="tab tab-svg" aria-label="Toggle dark mode" onclick="toggle()">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -99,14 +99,14 @@
 		</div>
 	</header>
 
-	<nav class="nav-sidebar" id="nav-sidebar">
+	<nav class="nav-sidebar" id="nav-sidebar" aria-label="Site navigation">
 		<a href="/" class="sidebar-card" data-path="/">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 				<path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
 			</svg>
 			<span>Home</span>
 		</a>
-		<a href="/portfolio" class="sidebar-card" data-path="/portfolio">
+		<a href="/portfolio" class="sidebar-card" data-path="/portfolio" aria-current="page">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 				<path
 					d="M6,2C4.89,2 4,2.89 4,4V12C4,13.11 4.89,14 6,14H18C19.11,14 20,13.11 20,12V4C20,2.89 19.11,2 18,2H6M6,4H18V12H6V4M4,15C2.89,15 2,15.89 2,17V20C2,21.11 2.89,22 4,22H20C21.11,22 22,21.11 22,20V17C22,15.89 21.11,15 20,15H4M8,17H20V20H8V17M9,17.75V19.25H13V17.75H9M15,17.75V19.25H19V17.75H15Z" />
@@ -153,95 +153,121 @@
 	<main id="cont">
 		<section class="content-section all-projects">
 			<div class="section-content">
-				<div class="projects-list">
-					<article class="project-entry" itemscope itemtype="https://schema.org/SoftwareApplication">
-						<p class="project-summary" itemprop="description">I've been building <a href="https://cashcat.app" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">CashCat</a>, a personal budgeting app where you can import multiple bank accounts, track your day-to-day spending, and set budgets.</p>
-						<a href="https://cashcat.app" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="https://cashcat.app/media/og.png" alt="CashCat screenshot"
-							class="project-thumb" width="1200" height="630" loading="eager" decoding="async">
-						</a>
-					</article>
+				<header class="portfolio-header">
+					<h1>Projects</h1>
+					<p class="portfolio-intro">CS @ Southampton, prev. Software Engineering Intern @ Netcraft. View my <a href="/cv" class="project-more-link">CV</a> or <a href="https://github.com/Lem0naise" target="_blank" rel="noopener" class="project-more-link">GitHub</a>.</p>
+				</header>
 
+				<div class="projects-list">
 					<article class="project-entry" itemscope itemtype="https://schema.org/WebSite">
-						<p class="project-summary" itemprop="description">I built the <a href="https://www.climatestorieslibrary.com" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Climate Stories Library</a>'s website, hosting climate change videos from around the world plotted on an interactive world map.</p>
-						<a href="https://www.climatestorieslibrary.com" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/blog/whyibuilt/imgs/csl3.webp" alt="Climate Stories Library screenshot"
+						<div class="project-body">
+							<p class="project-summary" itemprop="description">I built the <a href="https://www.climatestorieslibrary.com" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Climate Stories Library</a>'s website and Supabase video backend, plotting climate change stories on an interactive world map with a headless CMS — growing monthly engagement by 1300% and connecting them with 40+ international clients.</p>
+						</div>
+						<a href="https://www.climatestorieslibrary.com" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/blog/whyibuilt/imgs/csl3.webp" alt=""
 							class="project-thumb" width="2352" height="950" loading="eager" decoding="async">
 						</a>
 					</article>
 
+					<article class="project-entry" itemscope itemtype="https://schema.org/SoftwareApplication">
+						<div class="project-body">
+							<p class="project-summary" itemprop="description">I built <a href="https://cashcat.app" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">CashCat</a>, a personal budgeting app on web, iOS, and Android that processes 3,500+ transactions across 1,500+ merchants with Open Banking imports and subscriptions. I wrote about <a href="/cashcat-open-banking" class="project-more-link">Open Banking</a>, <a href="/blog/cashcat-on-android-and-ios-mobile-capacitor" class="project-more-link">shipping native apps with Capacitor</a>, and <a href="/blog/monetising-cashcat-lemonsqueezy-supabase" class="project-more-link">monetisation</a>.</p>
+						</div>
+						<a href="https://cashcat.app" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/blog/whyibuilt/imgs/cashcat.webp" alt=""
+							class="project-thumb" width="2134" height="1176" loading="eager" decoding="async">
+						</a>
+					</article>
+
 					<article class="project-entry" itemscope itemtype="https://schema.org/WebSite">
-						<p class="project-summary" itemprop="description">As web officer for Southampton's Electronics and Computer Science Society, I worked on the <a href="https://society.ecs.soton.ac.uk" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">ECSS website</a>, hosting all our events, elections, merch, and member tools.</p>
-						<a href="https://society.ecs.soton.ac.uk" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/blog/whyibuilt/imgs/ecss.webp" alt="ECSS screenshot"
+						<div class="project-body">
+							<p class="project-summary" itemprop="description">As web officer for Southampton's Electronics and Computer Science Society, I rebuilt and maintain the <a href="https://society.ecs.soton.ac.uk" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">ECSS website</a> for 1,000+ members, handling events, elections, sponsors, and merch.</p>
+						</div>
+						<a href="https://society.ecs.soton.ac.uk" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/blog/whyibuilt/imgs/ecss.webp" alt=""
 							class="project-thumb" width="1753" height="1283" loading="lazy" decoding="async">
 						</a>
 					</article>
 
-
-					<article class="project-entry" itemscope itemtype="https://schema.org/WebApplication">
-						<p class="project-summary" itemprop="description"><a href="https://loveyournhs.uk" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Love Your NHS</a> is a calculator comparing free NHS care with US healthcare prices, showing what your treatment would have cost in America.</p>
-						<a href="https://loveyournhs.uk" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/blog/whyibuilt/imgs/loveyournhs.webp" alt="Love Your NHS calculator screenshot"
-							class="project-thumb" width="1175" height="702" loading="lazy" decoding="async">
-						</a>
-					</article>
-					
 					<article class="project-entry" itemscope itemtype="https://schema.org/VideoGame">
-						<p class="project-summary" itemprop="description"><a href="https://electland.indigo.spot" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Electland</a> is a multi-party local election game I made where you campaign in a fictional English town's council election.</p>
-						<a href="https://electland.indigo.spot" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/assets/imgs/electland.png" alt="Electland screenshot"
-							class="project-thumb" width="1200" height="630" loading="lazy" decoding="async">
-						</a>
-					</article>
-
-					<article class="project-entry" itemscope itemtype="https://schema.org/WebSite">
-						<p class="project-summary" itemprop="description"><a href="https://headandheart.app" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Head and Heart</a> is my minimal alternative to Letterboxd and Goodreads, where you can rate media in 2D. <a href="/headandheart" class="project-more-link">I wrote about it here</a>.</p>
-						<a href="https://headandheart.app" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/assets/imgs/headandheart.webp" alt="Head and Heart screenshot"
-							class="project-thumb" width="544" height="244" loading="lazy" decoding="async">
-						</a>
-					</article>
-
-
-					<article class="project-entry" itemscope itemtype="https://schema.org/VideoGame">
-						<p class="project-summary" itemprop="description"><a href="https://polplay.indigo.spot" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">The Political Playground</a> is a national election simulation game I made with dozens of real-world countries and parties. <a href="/politicalplayground" class="project-more-link">I wrote a blog post about it</a>.</p>
-						<a href="https://polplay.indigo.spot" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/blog/whyibuilt/imgs/polplayground.webp" alt="Political Playground screenshot"
+						<div class="project-body">
+							<p class="project-summary" itemprop="description"><a href="https://polplay.indigo.spot" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">The Political Playground</a> is a national election simulation game with dozens of real-world countries and parties, simulating 10,000+ voter agents, coalition mathematics, and dynamic bloc logic. <a href="/politicalplayground" class="project-more-link">I wrote a blog post about it</a>.</p>
+						</div>
+						<a href="https://polplay.indigo.spot" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/blog/whyibuilt/imgs/polplayground.webp" alt=""
 							class="project-thumb" width="3100" height="1702" loading="lazy" decoding="async">
 						</a>
 					</article>
 
+					<article class="project-entry" itemscope itemtype="https://schema.org/VideoGame">
+						<div class="project-body">
+							<p class="project-summary" itemprop="description"><a href="https://store.steampowered.com/app/1790870/Fantasteroids/" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Fantasteroids</a> was the first project I finished — a fast-paced Asteroids-style arcade game free on Steam, with 300+ players and 90% positive ratings. <a href="/fantasteroids" class="project-more-link">There's a writeup here</a>.</p>
+						</div>
+						<a href="https://store.steampowered.com/app/1790870/Fantasteroids/" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/blog/whyibuilt/imgs/fant.webp" alt=""
+							class="project-thumb" width="460" height="215" loading="lazy" decoding="async">
+						</a>
+					</article>
+				</div>
+
+				<h2 class="projects-group-label projects-group-label--spaced">More projects</h2>
+				<div class="projects-list">
+					<article class="project-entry" itemscope itemtype="https://schema.org/WebApplication">
+						<div class="project-body">
+							<p class="project-summary" itemprop="description"><a href="https://loveyournhs.uk" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Love Your NHS</a> is a calculator comparing free NHS care with US healthcare prices, showing what your treatment would have cost in America.</p>
+						</div>
+						<a href="https://loveyournhs.uk" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/blog/whyibuilt/imgs/loveyournhs.webp" alt=""
+							class="project-thumb" width="1175" height="702" loading="lazy" decoding="async">
+						</a>
+					</article>
+
+					<article class="project-entry" itemscope itemtype="https://schema.org/VideoGame">
+						<div class="project-body">
+							<p class="project-summary" itemprop="description"><a href="https://electland.indigo.spot" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Electland</a> is a multi-party local election game I made where you campaign in a fictional English town's council election.</p>
+						</div>
+						<a href="https://electland.indigo.spot" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/assets/imgs/electland.png" alt=""
+							class="project-thumb" width="731" height="729" loading="lazy" decoding="async">
+						</a>
+					</article>
+
 					<article class="project-entry" itemscope itemtype="https://schema.org/WebSite">
-						<p class="project-summary" itemprop="description"><a href="https://allegedly.news" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Allegedly News</a> is a newspaper generation website where you can simulate an alternative history scenario.</p>
-						<a href="https://allegedly.news" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/blog/whyibuilt/imgs/alnews.webp" alt="Allegedly News screenshot"
+						<div class="project-body">
+							<p class="project-summary" itemprop="description"><a href="https://headandheart.app" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Head and Heart</a> is my minimal alternative to Letterboxd and Goodreads, where you can rate media in 2D. <a href="/headandheart" class="project-more-link">I wrote about it here</a>.</p>
+						</div>
+						<a href="https://headandheart.app" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/assets/imgs/headandheart.webp" alt=""
+							class="project-thumb" width="544" height="244" loading="lazy" decoding="async">
+						</a>
+					</article>
+
+					<article class="project-entry" itemscope itemtype="https://schema.org/WebSite">
+						<div class="project-body">
+							<p class="project-summary" itemprop="description"><a href="https://allegedly.news" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Allegedly News</a> is a newspaper generation website where you can simulate an alternative history scenario.</p>
+						</div>
+						<a href="https://allegedly.news" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/blog/whyibuilt/imgs/alnews.webp" alt=""
 							class="project-thumb" width="2906" height="1704" loading="lazy" decoding="async">
 						</a>
 					</article>
 
-					
 					<article class="project-entry" itemscope itemtype="https://schema.org/VideoGame">
-						<p class="project-summary" itemprop="description">For Global Game Jam 2026 I made <a href="https://damaskus.indigo.spot" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Damaskus</a> with my friends: a desert-themed puzzle game. <a href="/damaskus" class="project-more-link">I wrote about the jam here</a>.</p>
-						<a href="https://damaskus.indigo.spot" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/assets/imgs/damaskus.webp" alt="Damaskus screenshot"
+						<div class="project-body">
+							<p class="project-summary" itemprop="description">For Global Game Jam 2026 I made <a href="https://damaskus.indigo.spot" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Damaskus</a> with my friends: a desert-themed puzzle game. <a href="/damaskus" class="project-more-link">I wrote about the jam here</a>.</p>
+						</div>
+						<a href="https://damaskus.indigo.spot" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/assets/imgs/damaskus.webp" alt=""
 							class="project-thumb" width="1342" height="913" loading="lazy" decoding="async">
 						</a>
 					</article>
 
-					<article class="project-entry" itemscope itemtype="https://schema.org/VideoGame">
-						<p class="project-summary" itemprop="description"><a href="https://store.steampowered.com/app/1790870/Fantasteroids/" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Fantasteroids</a> was the first project I finished. It's an Asteroids-style arcade game, free to play on Steam! <a href="/fantasteroids" class="project-more-link">There's a writeup here</a>.</p>
-						<a href="https://store.steampowered.com/app/1790870/Fantasteroids/" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/blog/whyibuilt/imgs/fant.webp" alt="Fantasteroids game screenshot"
-							class="project-thumb" width="460" height="215" loading="lazy" decoding="async">
-						</a>
-					</article>
-
-
 					<article class="project-entry" itemscope itemtype="https://schema.org/WebSite">
-						<p class="project-summary" itemprop="description">The <a href="https://vosti.wiki" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Vosti Wiki</a> is a fictional worldbuilding wiki with laws, politicians, and more, styled to look like Wikipedia. <a href="/kresimiria" class="project-more-link">Here is how it began</a>.</p>
-						<a href="https://vosti.wiki" target="_blank" rel="noopener" class="project-thumb-link">
-							<img src="/assets/imgs/kresimiria.webp" alt="vosti.wiki screenshot"
+						<div class="project-body">
+							<p class="project-summary" itemprop="description">The <a href="https://vosti.wiki" target="_blank" rel="noopener" class="project-inline-link" itemprop="name">Vosti Wiki</a> is a fictional worldbuilding wiki with laws, politicians, and more, styled to look like Wikipedia. <a href="/kresimiria" class="project-more-link">Here is how it began</a>.</p>
+						</div>
+						<a href="https://vosti.wiki" target="_blank" rel="noopener" class="project-thumb-link" tabindex="-1" aria-hidden="true">
+							<img src="/assets/imgs/kresimiria.webp" alt=""
 							class="project-thumb" width="2210" height="1318" loading="lazy" decoding="async">
 						</a>
 					</article>
@@ -293,13 +319,13 @@
 						</svg>
 						<span>LinkedIn</span>
 					</a>
-					<a id="copy-email" class="contact-method" data-email="contact@indigonolan.com">
+					<button type="button" id="copy-email" class="contact-method" data-user="portfolio" data-domain="indigonolan.com" aria-label="Copy email address">
 						<svg class='project-icon' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 							<path
 								d="M13 19C13 15.69 15.69 13 19 13C20.1 13 21.12 13.3 22 13.81V6C22 4.89 21.1 4 20 4H4C2.89 4 2 4.89 2 6V18C2 19.11 2.9 20 4 20H13.09C13.04 19.67 13 19.34 13 19M4 8V6L12 11L20 6V8L12 13L4 8M20 22V20H16V18H20V16L23 19L20 22Z" />
 						</svg>
 						<span>Email</span>
-					</a>
+					</button>
 				</div>
 			</div>
 		</section>

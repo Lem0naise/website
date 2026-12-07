@@ -4,8 +4,9 @@
 <head>
     <meta name="google-site-verification" content="Mjwi8fp-GIfDM41jXFYDAS7nCmwb3fSguVAirwzQ6Yk" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
     <title>CV - Indigo Nolan | Resume & Professional Experience</title>
-    <link rel="stylesheet" href="/stylesheet.css?version=0.10">
+    <link rel="stylesheet" href="/stylesheet.css?version=0.18">
 	<link rel ='stylesheet' href="cv.css">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="canonical" href="https://indigo.spot/cv/">
@@ -42,10 +43,11 @@
 </head>
 
 <body class="has-sidebar">
+    <a class="skip-link" href="#cont">Skip to content</a>
     <header id="header">
         <div class="header-content">
             <a class="logo" href='../'>Indigo Nolan</a>
-            <nav id="menu">
+            <nav id="menu" aria-label="Primary">
                 <a href="../" class="tab">Home</a>
                 <a href="../portfolio" class="tab">Projects</a>
                 <a href="../blog" class="tab">Blog</a>
@@ -59,7 +61,7 @@
         </div>
     </header>
 
-    <nav class="nav-sidebar" id="nav-sidebar">
+    <nav class="nav-sidebar" id="nav-sidebar" aria-label="Site navigation">
         <a href="/" class="sidebar-card" data-path="/">
             <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-home"/></svg>
             <span>Home</span>
@@ -76,7 +78,7 @@
             <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-person"/></svg>
             <span>About Me</span>
         </a>
-        <a href="/cv" class="sidebar-card" data-path="/cv">
+        <a href="/cv" class="sidebar-card" data-path="/cv" aria-current="page">
             <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-phone"/></svg>
             <span>CV &amp; Contact</span>
         </a>
@@ -107,10 +109,10 @@
                         <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-linkedin"/></svg>
                         <span>LinkedIn</span>
                     </a>
-                    <a id="copy-email" data-email="cv@indigonolan.com" class="download-link">
+                    <button type="button" id="copy-email" data-user="cv" data-domain="indigonolan.com" class="download-link" aria-label="Copy email address">
                         <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-email"/></svg>
                         <span>Email</span>
-                    </a>
+                    </button>
                 </div>
 
                 <!-- NEW: Div to hold the generated CV -->

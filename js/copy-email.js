@@ -1,10 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const emailButtons = document.querySelectorAll('[data-email]');
+    const emailButtons = document.querySelectorAll('[data-email], [data-user][data-domain]');
     if (!emailButtons.length) return;
+
+    const liveRegion = document.createElement('span');
+    liveRegion.className = 'sr-only';
+    liveRegion.setAttribute('role', 'status');
+    liveRegion.setAttribute('aria-live', 'polite');
+    document.body.appendChild(liveRegion);
 
     emailButtons.forEach((copyEmailBtn) => {
         const emailText = copyEmailBtn.querySelector('span') || copyEmailBtn;
-        const emailAddress = copyEmailBtn.getAttribute('data-email');
+        const user = copyEmailBtn.getAttribute('data-user');
+        const domain = copyEmailBtn.getAttribute('data-domain');
+        const emailAddress = (user && domain)
+            ? `${user}@${domain}`
+            : copyEmailBtn.getAttribute('data-email');
         if (!emailAddress) return;
 
         copyEmailBtn.addEventListener('click', async (e) => {
@@ -20,11 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     emailText.textContent = 'Copied!';
                     setTimeout(() => { emailText.textContent = originalText; }, 2000);
                 }
+                liveRegion.textContent = 'Email address copied to clipboard';
+                setTimeout(() => { liveRegion.textContent = ''; }, 2000);
                 copyEmailBtn.classList.add('copied');
                 setTimeout(() => copyEmailBtn.classList.remove('copied'), 2000);
             } catch (err) {
                 console.error('Failed to copy: ', err);
-                window.location.href = `mailto:${emailAddress}`;
+                liveRegion.textContent = `Could not copy automatically. Email: ${emailAddress}`;
             }
         });
     });

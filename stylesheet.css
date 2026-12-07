@@ -88,11 +88,6 @@ html.dark-mode .about-item ul a {
 	color: var(--accent-light);
 }
 
-html.dark-mode .project-summary {
-	color: var(--text);
-}
-
-
 
 * {
 	box-sizing: border-box;
@@ -459,10 +454,9 @@ main {
 	flex-wrap: wrap;
 }
 
-.contact-method {
-	display: flex;
+.contact-method,
+.download-link {
 	align-items: center;
-	gap: 8px;
 	padding: 12px 20px;
 	background: var(--method-bg);
 	border: 1px solid var(--border);
@@ -474,15 +468,24 @@ main {
 	position: relative;
 	overflow: hidden;
 	cursor: pointer;
-	/* Ensure pointer cursor on both links and buttons */
+	/* Ensure pointer cursor and consistent typography on both links and buttons */
 	font-family: inherit;
 	font-size: inherit;
 	-webkit-appearance: none;
 	appearance: none;
 }
 
+.contact-method {
+	display: flex;
+	gap: 8px;
+}
 
-.contact-method::before {
+.download-link {
+	display: inline-flex;
+}
+
+.contact-method::before,
+.download-link::before {
 	content: '';
 	position: absolute;
 	top: 0;
@@ -492,18 +495,19 @@ main {
 	background: var(--accent);
 	transition: transform 0.3s ease;
 	z-index: -1;
-
 	transform: translateX(-100%);
 }
 
-.contact-method:hover {
+.contact-method:hover,
+.download-link:hover {
 	color: white;
 	border-color: var(--accent);
 	transform: translateY(-5px) scale(1.05);
 	box-shadow: 0 10px 25px rgba(139, 90, 131, 0.3);
 }
 
-.contact-method:hover::before {
+.contact-method:hover::before,
+.download-link:hover::before {
 	transform: translateX(0);
 }
 
@@ -671,12 +675,65 @@ main {
 }
 
 /* Projects list (prose-first portfolio) */
+.portfolio-header,
+.content-section .projects-group-label,
+.projects-list {
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
 .projects-list {
 	display: flex;
 	flex-direction: column;
-	max-width: 720px;
-	margin: 0 auto 40px;
-	padding: 0 8px;
+	margin-top: 0;
+	margin-bottom: 40px;
+}
+
+.portfolio-header {
+	margin-top: 0;
+	margin-bottom: 28px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid var(--border);
+}
+
+.portfolio-header h1 {
+	margin: 0 0 8px;
+	font-family: var(--font-main), monospace;
+	font-size: 32px;
+	font-weight: 700;
+	color: var(--text);
+	line-height: 1.2;
+}
+
+.portfolio-intro {
+	margin: 0;
+	font-family: var(--font-body), serif;
+	font-size: 18px;
+	line-height: 1.6;
+	color: var(--text-light);
+}
+
+.content-section .projects-group-label {
+	margin-top: 0;
+	margin-bottom: 8px;
+	font-family: var(--font-main), monospace;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-light);
+	text-align: left;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+}
+
+.content-section .projects-group-label::after {
+	display: none;
+}
+
+.content-section .projects-group-label--spaced {
+	margin-top: 40px;
 }
 
 .project-entry {
@@ -692,44 +749,44 @@ main {
 	border-bottom: none;
 }
 
-.project-summary {
+.project-body {
 	margin: 0 0 16px;
+}
+
+.project-summary {
+	margin: 0;
 	font-family: var(--font-body), serif;
 	font-size: 19px;
 	line-height: 1.65;
 	color: var(--text);
 }
 
-.project-inline-link {
+.project-inline-link,
+.project-more-link {
 	font-family: var(--font-main), monospace;
-	font-size: 1.2em;
 	color: var(--accent-light);
 	text-decoration: none;
 	border-bottom: 1px solid var(--accent-light);
 	transition: border-color 0.2s ease, color 0.2s ease;
-	margin: 0 4px;
-	color: var(--accent-light);
-}
-html.dark-mode .project-inline-link {
-	color: var(--accent-light);
 }
 
-.project-inline-link:hover {
-	border-bottom-color: var(--accent-soft);
+.project-inline-link {
+	font-size: 1.2em;
+	margin: 0 4px;
 }
 
 .project-more-link {
-	font-family: var(--font-main), monospace;
 	font-size: 1em;
-	color: var(--accent-light);
-	text-decoration: none;
-	border-bottom: 1px solid var(--accent-light);
-	transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.project-more-link:hover {
+html.dark-mode .project-inline-link,
+html.dark-mode .project-more-link {
 	color: var(--accent-light);
-	border-bottom-color: var(--accent-light);
+}
+
+.project-inline-link:hover,
+.project-more-link:hover {
+	border-bottom-color: var(--accent-soft);
 }
 
 .project-thumb-link {
@@ -756,6 +813,8 @@ html.dark-mode .project-inline-link {
 }
 
 @media (min-width: 900px) {
+	.portfolio-header,
+	.content-section .projects-group-label,
 	.projects-list {
 		max-width: 920px;
 	}
@@ -767,7 +826,7 @@ html.dark-mode .project-inline-link {
 		align-items: start;
 	}
 
-	.project-summary {
+	.project-body {
 		margin: 0;
 	}
 
@@ -1542,11 +1601,6 @@ html.dark-mode .project-inline-link {
 }
 
 
-/* Responsive adjustments for status updates */
-@media (max-width: 768px) {
-	/* Remove mobile-specific status-updates and status-button styles */
-}
-
 /* CV Page Styles */
 .cv-actions {
 	align-items: center;
@@ -1562,48 +1616,7 @@ html.dark-mode .project-inline-link {
 	.cv-actions {
 		display: grid;
 		grid-template-columns: 50% 50%;
-
 	}
-
-}
-
-.download-link {
-	display: inline-flex;
-	align-items: center;
-	padding: 12px 20px;
-	background: var(--method-bg);
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	color: var(--text);
-	text-decoration: none;
-	font-weight: 500;
-	transition: all 0.3s;
-	position: relative;
-	overflow: hidden;
-}
-
-.download-link::before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background: var(--accent);
-	transition: transform 0.3s ease;
-	z-index: -1;
-	transform: translateX(-100%);
-}
-
-.download-link:hover {
-	color: white;
-	border-color: var(--accent);
-	transform: translateY(-5px) scale(1.05);
-	box-shadow: 0 10px 25px rgba(139, 90, 131, 0.3);
-}
-
-.download-link:hover::before {
-	transform: translateX(0);
 }
 
 /* Exploration Section */
