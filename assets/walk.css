@@ -390,8 +390,6 @@ body.walk-page main {
 
 .about-writing {
 	margin-top: 44px;
-	padding-top: 32px;
-	border-top: 1px solid var(--border);
 }
 
 .about-writing-grid {
@@ -572,7 +570,7 @@ body.walk-page main {
 	}
 
 	.writing-card-thumb {
-		height: 160px;
+		height: 110px;
 	}
 }
 
