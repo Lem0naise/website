@@ -8,6 +8,8 @@ image: https://parisianfields.com/wp-content/uploads/2017/10/scan_20171017.jpg
 tags: design
 ---
 
+>Visit [chappe.indigo.spot](https://chappe.indigo.spot) for the demo!
+
 Claude Chappe first demonstrated his new invention, the 'optical telegraph', in 1791. He proposed towers with a large rotating 'regulator' bar with two smaller 'indicator' arms. Each of the 92 usable positions of these arms mapped to a page in a codebook, which had 92 symbols per page - allowing 8,464 possible words. 
 By 1845, the telegraph network spanned over 5,000km with over 500 stations, allowing messages to travel over 500 km/h.
 

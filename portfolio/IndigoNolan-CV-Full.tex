@@ -1,4 +1,4 @@
-\documentclass[letterpaper,11pt]{article}
+\documentclass[a4paper,11pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -85,7 +85,8 @@
     \href{https://github.com/Lem0naise}{\faGithub\ \underline{github.com/Lem0naise}} \ $|$ \ 
     \href{https://linkedin.com/in/indigonolan}{\faLinkedin\ \underline{linkedin.com/in/indigonolan}}
     \newline
-    \faMapMarker* \ London / Southampton \ 
+    \faMapMarker* \ London / Southampton  $|$ \ 
+    \faTachometer* \ French B2, Russian B2 \ 
 \end{center}
 
 
@@ -95,6 +96,9 @@
     \resumeSubheading
       {University of Southampton}{Southampton, UK}
       {BSc Computer Science $|$ Predicted First}{Expected 2027}
+      \resumeItem{
+      \textbf{Dissertation: }{Memory-Constrained Provenance for Explainable Collective Decision-Making in Robot Swarms}
+      }
 
   \resumeSubHeadingListEnd
 
@@ -106,7 +110,7 @@
     \small{\item{
      \textbf{Languages}{: Python, JavaScript, TypeScript, Java, SQL, HTML/CSS} \\
      \textbf{Frameworks}{: Next.js, React, React Native, Node.js, GDScript} \\
-     \textbf{DevOps \& Tools}{: Docker, Git, Payload CMS, Vercel, Supabase, PostgreSQL, MongoDB, Linux/Bash, Google Cloud Platform (GCP)} \\
+     \textbf{DevOps \& Tools}{: Docker, Kubernetes, Git, Payload CMS, Vercel, Supabase, PostgreSQL, MongoDB, Linux/Bash, Google Cloud Platform (GCP)} \\
      \textbf{Spoken Languages}{: French (B2), Russian (B2), German (B1)}
     }}
  \end{itemize}
@@ -123,6 +127,7 @@
      \resumeItemListStart
       \resumeItem{Developed an AI-powered global search feature, unifying multiple legacy search tools across all engineering teams.}
       \resumeItem{Delivered end-to-end customer-facing features to a Next.js dashboard, working directly with senior design leads and product owners while actively incorporating client feedback.}
+      \resumeItem{Worked on a Kubernetes-based mail queue backend service.}
       \resumeItemListEnd
 
 
@@ -184,13 +189,21 @@
     \resumeProjectHeading
       {\textbf{Climate Stories Library} $|$ \emph{Next.js, Supabase, Vercel, Google Cloud Platform \& APIs}}{\href{https://www.climatestorieslibrary.com}{climatestorieslibrary.com}}
       \resumeItemListStart
-        \resumeItem{Designed a professional website and video backend for a climate organisation, increasing monthly engagement by 1300\% and connecting them with 40+ international clients.}
+        \resumeItem{Designed a professional website and Supabase video backend for a climate organisation, increasing monthly engagement by 1300\% and connecting them with 40+ international clients; integrated a headless CMS for client-side management.}
       \resumeItemListEnd
+
+
+    \resumeProjectHeading
+      {\textbf{Minimising Cloud Infrastructure Costs Through Neural Network-Based Abuse Detection} $|$ \emph{Technical Report}}{}
+      \resumeItemListStart
+        \resumeItem{Collaborated on a paper which proposes a neural-network based decision policy for switching dynamically between web defences to mitigate denial-of-wallet attacks while reducing server costs.}
+      \resumeItemListEnd
+
 
     \resumeProjectHeading
       {\textbf{The Political Playground} $|$ \emph{React, Custom Simulation Engine}}{\href{https://polplay.app}{polplay.app}}
       \resumeItemListStart
-        \resumeItem{Developed a complex election simulation engine featuring coalition mathematics and dynamic voter bloc logic.}
+        \resumeItem{Developed a complex election simulation engine simulating 10,000+ voter agents and coalition formation.}
       \resumeItemListEnd
 
 
@@ -198,12 +211,6 @@
       {\textbf{Fantasteroids} $|$ \emph{Godot, Steamworks API, GDScript}}{\href{https://store.steampowered.com/app/1790870/Fantasteroids/}{Fantasteroids on Steam}}
       \resumeItemListStart
         \resumeItem{Managed the full development lifecycle of a retro-arcade game; launched on Steam with 300+ players and 90\% positive ratings.}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{ESA AstroPi Challenge} $|$ \emph{Python, OpenCV, NumPy}}{}
-      \resumeItemListStart
-         \resumeItem{Deployed an image-processing algorithm to the International Space Station to calculate cloud cover from orbit, processing 200+ images daily.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
