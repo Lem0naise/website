@@ -421,7 +421,3 @@ class StatusUpdates {
         this.updateAsciiFields(this.ascWLbls, label, 7);
     }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    new StatusUpdates();
-});

@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>CV - Indigo Nolan | Resume & Professional Experience</title>
-    <link rel="stylesheet" href="/stylesheet.css?version=0.18">
+    <link rel="stylesheet" href="/stylesheet.css?version=0.19">
 	<link rel ='stylesheet' href="cv.css">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="canonical" href="https://indigo.spot/cv/">
@@ -48,7 +51,8 @@
         <div class="header-content">
             <a class="logo" href='../'>Indigo Nolan</a>
             <nav id="menu" aria-label="Primary">
-                <a href="../" class="tab">Home</a>
+                <a href="../" class="tab tab-home">Home</a>
+                <a href="/cv/" class="tab tab-resume active" aria-current="page">Resume</a>
                 <a href="../portfolio" class="tab">Projects</a>
                 <a href="../blog" class="tab">Blog</a>
                 <button type="button" class="tab tab-svg" aria-label="Toggle dark mode" onclick="toggle()">
@@ -115,9 +119,8 @@
                     </button>
                 </div>
 
-                <!-- NEW: Div to hold the generated CV -->
                 <div id="cv-rendered-content" class="cv-html-container">
-                    <p style="text-align:center; margin-top:2rem;">Loading Resume...</p>
+                    {{ site.data.rendered_cv | default: "Download the PDF above if the preview is unavailable." }}
                 </div>
 
             </div>
@@ -134,6 +137,7 @@
     <script src="/js/nav-transition.js" defer></script>
     <script src="/js/copy-feedback.js" defer></script>
     <script src="/js/copy-email.js" defer></script>
+    {% unless site.data.rendered_cv %}
     <script src="/js/cv-parser.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
@@ -152,6 +156,7 @@
             }
         });
     </script>
+    {% endunless %}
 </body>
 
 </html>

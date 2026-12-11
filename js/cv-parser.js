@@ -93,6 +93,10 @@ class CVParser {
         // 16. Final brace cleanup
         content = content.replace(/[{}]/g, '');
 
+        // A standalone item (such as the dissertation) also needs a list.
+        content = content.replace(/<\/div>\s*(<li class="cv-bullet">[\s\S]*?<\/li>)/g,
+            '</div><ul class="cv-bullets">$1</ul>');
+
         // 17. Nest bullet lists inside the preceding entry
         content = content.replace(
             /(<div class="cv-entry">[\s\S]*?)<\/div>\s*(<ul class="cv-bullets">[\s\S]*?<\/ul>)/g,
@@ -155,4 +159,9 @@ class CVParser {
         }
         return html;
     }
+}
+
+if (typeof module !== 'undefined' && require.main === module) {
+    const latex = require('node:fs').readFileSync(0, 'utf8');
+    process.stdout.write(new CVParser().parse(latex));
 }

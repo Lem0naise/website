@@ -199,6 +199,15 @@ body {
 	gap: 8px;
 }
 
+/* The desktop logo already links home. */
+@media (min-width: 769px) {
+	.tab-home { display: none; }
+}
+
+@media (max-width: 768px) {
+	.tab-resume { display: none; }
+}
+
 .tab {
 	padding: 10px 20px;
 	border-radius: 20px;

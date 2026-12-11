@@ -40,7 +40,7 @@ body.walk-page main {
 	inset: 0;
 	z-index: 1;
 	background:
-		linear-gradient(180deg, rgba(28, 22, 26, 0.35) 0%, rgba(28, 22, 26, 0.15) 30%, rgba(28, 22, 26, 0.55) 65%, var(--background) 100%),
+		linear-gradient(180deg, rgba(28, 22, 26, 0.35) 0%, rgba(28, 22, 26, 0.15) 30%, rgba(28, 22, 26, 0.55) 65%, rgba(28, 22, 26, 0.58) 84%, var(--background) 100%),
 		linear-gradient(90deg, rgba(28, 22, 26, 0.5) 0%, rgba(28, 22, 26, 0.1) 50%, transparent 100%);
 	pointer-events: none;
 }
@@ -49,7 +49,7 @@ body.walk-page main {
 	position: relative;
 	z-index: 2;
 	width: min(720px, 92vw);
-	padding: 0 24px 12vh;
+	padding: 0 24px 16vh;
 	animation: walk-hero-in 0.9s ease both;
 }
 
@@ -79,7 +79,11 @@ body.walk-page main {
 	font-size: clamp(20px, 2.6vw, 28px);
 	line-height: 1.35;
 	color: rgba(247, 243, 236, 0.94);
-	max-width: 22ch;
+	text-wrap: balance;
+}
+
+.walk-headline span {
+	display: block;
 }
 
 /* ── Hero nav grid ── */
@@ -181,7 +185,8 @@ body.walk-page main {
 .hero-nav-words .hero-nav-label {
 	font-size: 22px;
 	font-weight: 600;
-	color: rgba(247, 243, 236, 0.85);
+	color: rgba(247, 243, 236, 0.97);
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 	text-decoration: underline;
 	text-decoration-color: transparent;
 	text-underline-offset: 5px;
@@ -545,13 +550,10 @@ body.walk-page main {
 	}
 
 	.walk-hero-inner {
-		padding: 0 20px 10vh;
+		padding: 0 20px 14vh;
 		width: min(100%, 92vw);
 	}
 
-	.walk-headline {
-		max-width: none;
-	}
 
 	.walk-section {
 		padding: 56px 16px;
@@ -575,6 +577,10 @@ body.walk-page main {
 }
 
 @media (max-width: 480px) {
+	.walk-headline {
+		font-size: clamp(17px, 4.6vw, 20px);
+	}
+
 	.walk-hero h1 {
 		font-size: 44px;
 	}

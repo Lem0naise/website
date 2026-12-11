@@ -10,16 +10,12 @@ permalink: /
 
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta charset="UTF-8">
-	<link rel="preconnect" href="https://gist.githubusercontent.com">
-	<link rel="preconnect" href="https://api.github.com">
-	<link rel="preconnect" href="https://api.open-meteo.com">
-	<link rel="preconnect" href="https://indigo-worker.soft-resonance-63c0.workers.dev">
 	<link rel="preload" href="/fonts/syne-mono-v15-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="preload" href="/assets/imgs/montenegro/broadview.webp" as="image">
+	<link rel="preload" href="/assets/imgs/montenegro/horseback.webp" as="image">
 	<title>Indigo Nolan</title>
 	<link rel="stylesheet" href="stylesheet.css?version=0.12">
 	<link rel="stylesheet" href="assets/room.css?version=0.12">
-	<link rel="stylesheet" href="assets/walk.css?version=0.14">
+	<link rel="stylesheet" href="assets/walk.css?version=0.15">
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
 	<script src="/js/dark-init.js"></script>
 	<link rel="canonical" href="https://indigo.spot/">
@@ -103,8 +99,8 @@ permalink: /
 			<div class="walk-hero-inner">
 				<p class="walk-eyebrow">Hey, I'm</p>
 				<h1 id="walk-brand">Indigo Nolan</h1>
-				<p class="walk-headline">CS @ Southampton</p>
-			<nav class="hero-nav hero-nav-words" aria-label="Site sections">
+				<p class="walk-headline"><span>Incoming SWE @&nbsp;Netcraft (2027)</span> <span>CS @ Southampton</span></p>
+				<nav class="hero-nav hero-nav-words" aria-label="Site sections">
 					<a class="hero-nav-card hero-nav-primary" href="./portfolio">
 						<svg class="hero-nav-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-monitor"/></svg>
 						<span class="hero-nav-label">Projects</span>
@@ -142,7 +138,7 @@ permalink: /
 
 				<div class="about-item about-intro">
 					<ul>
-						<li>I'm a developer who builds web apps, tools, and robotic simulations. I worked at Netcraft over the summer of 2026. When I'm not coding, I <a href="/blog">write about design</a> and take <a href="/photos">photos</a>. <br/><br/>I'm at my best with ten Wikipedia tabs open, and I'm always looking for new things to work on. <a href="#" data-user="home" data-domain="indigonolan.com">Send me an email!</a></li>
+						<li>I'm a developer who builds web apps, tools, and robotic simulations. I'm joining Netcraft as a SWE in 2027, after interning there last summer. When I'm not coding, I <a href="/blog">write about design</a> and take <a href="/photos">photos</a>. <br/><br/>I'm at my best with ten Wikipedia tabs open, and I'm always looking for new things to work on. <a href="#" data-user="home" data-domain="indigonolan.com">Send me an email!</a></li>
 					</ul>
 				</div>
 
@@ -165,8 +161,8 @@ permalink: /
 						</a>
 
 						<a class="mini-project" role="listitem" href="https://cashcat.app" target="_blank" rel="noopener">
-							<img class="mini-project-thumb" src="https://cashcat.app/media/og.png" alt=""
-								width="1200" height="630" loading="lazy" decoding="async">
+							<img class="mini-project-thumb" src="/blog/whyibuilt/imgs/cashcat.webp" alt=""
+								width="2134" height="1176" loading="lazy" decoding="async">
 							<span class="mini-project-body">
 								<span class="mini-project-name">CashCat</span>
 								<span class="mini-project-desc">A personal budgeting app: import your bank accounts, track spending, and set budgets.</span>
@@ -379,27 +375,37 @@ permalink: /
 	<script src="js/dark.js?version=0.12" defer></script>
 	<script src="js/gist-loader.js" defer></script>
 	<script src="js/kudos.js" defer></script>
-	<script src="js/status-updates.js" defer></script>
+	<script src="js/status-updates.js?v=2" defer></script>
 	<script src="js/nav-transition.js" defer></script>
 	<script src="js/copy-feedback.js" defer></script>
 	<script src="js/copy-email.js" defer></script>
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {
-			GistLoader.fetchGistText('Lem0naise', '33f03b846e4abd4f05fc698d9b6ee1fc', 'aboutme.txt')
-				.then(function (text) {
-					var el = document.querySelector('.walk-headline');
-					if (el && text.trim()) el.innerHTML = text.trim();
-				})
-				.catch(function () {});
+			function loadFavourites() {
+				GistLoader.fetchGistJson('Lem0naise', 'a21e6d6b15cdc211d40baf971b472fb5', 'faves.json')
+					.then(function (data) {
+						['films', 'books', 'games', 'music'].forEach(function (key) {
+							var el = document.querySelector('[data-fave="' + key + '"]');
+							if (el && data[key]) el.textContent = data[key];
+						});
+					})
+					.catch(function () {});
+			}
 
-			GistLoader.fetchGistJson('Lem0naise', 'a21e6d6b15cdc211d40baf971b472fb5', 'faves.json')
-				.then(function (data) {
-					['films', 'books', 'games', 'music'].forEach(function (key) {
-						var el = document.querySelector('[data-fave="' + key + '"]');
-						if (el && data[key]) el.textContent = data[key];
-					});
-				})
-				.catch(function () {});
+			function whenNear(selector, load) {
+				const section = document.querySelector(selector);
+				if (!section) return;
+				if (!('IntersectionObserver' in window)) return load();
+				const observer = new IntersectionObserver(entries => {
+					if (!entries.some(entry => entry.isIntersecting)) return;
+					observer.disconnect();
+					load();
+				}, { rootMargin: '500px 0px' });
+				observer.observe(section);
+			}
+
+			whenNear('.about-room', () => new StatusUpdates());
+			whenNear('#about-more', loadFavourites);
 		});
 	</script>
 </body>
