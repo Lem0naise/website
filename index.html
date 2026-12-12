@@ -86,8 +86,6 @@ permalink: /
 
 	<main id="main">
 		{% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}
-		{% assign bloom_post = visible_posts[0] %}
-		{% assign bloom_companion = visible_posts[1] %}
 
 		<!-- 1. Arrive -->
 		<section class="walk-hero" aria-labelledby="walk-brand">
@@ -305,19 +303,13 @@ permalink: /
 					</div>
 
 					<div class="about-item">
-						<h3>Recent Writing</h3>
+						<h3>Guides</h3>
 						<ul>
-							{% if bloom_post %}
-							<li><a href="{{ bloom_post.url | relative_url }}">{{ bloom_post.title }}</a></li>
-							{% endif %}
-							{% if bloom_companion %}
-							<li><a href="{{ bloom_companion.url | relative_url }}">{{ bloom_companion.title }}</a></li>
-							{% endif %}
-							{% assign third_post = visible_posts[2] %}
-							{% if third_post %}
-							<li><a href="{{ third_post.url | relative_url }}">{{ third_post.title }}</a></li>
-							{% endif %}
-							<li><a href="./blog">All posts</a>{% if site.show_drafts %} &middot; <a href="./notebook">Notebook</a>{% endif %} &middot; <a href="./guides">Guides</a></li>
+							{% assign sorted_tils = site.tils | sort: 'date' | reverse %}
+							{% for til in sorted_tils limit:3 %}
+							<li><a href="{{ til.url | relative_url }}">{{ til.title }}</a></li>
+							{% endfor %}
+							<li><a href="./guides">All guides</a> &middot; <a href="./blog">All posts</a>{% if site.show_drafts %} &middot; <a href="./notebook">Notebook</a>{% endif %}</li>
 						</ul>
 					</div>
 
