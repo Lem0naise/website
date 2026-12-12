@@ -30,10 +30,20 @@ html.dark-mode .asc-time-display { color: #e0e0e0; }
 
 .ascii-room .asc-w-icon {
 	display: inline-block;
-	width: 1.2em;
+	width: 1.8em;
 	text-align: center;
 	font-size: 1em;
 	line-height: 1;
+	vertical-align: baseline;
+}
+
+.ascii-room .asc-pose {
+	cursor: pointer;
+	user-select: none;
+}
+
+.ascii-room .asc-pose:hover {
+	color: var(--text);
 }
 
 /* Responsive Visibility Toggles */

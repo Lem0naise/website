@@ -14,7 +14,7 @@ permalink: /
 	<link rel="preload" href="/assets/imgs/montenegro/horseback.webp" as="image">
 	<title>Indigo Nolan</title>
 	<link rel="stylesheet" href="stylesheet.css?version=0.12">
-	<link rel="stylesheet" href="assets/room.css?version=0.12">
+	<link rel="stylesheet" href="assets/room.css?version=0.13">
 	<link rel="stylesheet" href="assets/walk.css?version=0.15">
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
 	<script src="/js/dark-init.js"></script>
@@ -209,7 +209,7 @@ permalink: /
 		<section id="workbench" class="walk-section walk-workbench" aria-labelledby="workbench-heading">
 			<div class="walk-section-inner">
 				<h2 id="workbench-heading">Right now</h2>
-				<p class="sr-only">
+				<p class="sr-only" id="workbench-summary">
 					A live status board with local weather, GitHub activity, the current time, and what I'm up to.
 				</p>
 
@@ -220,41 +220,42 @@ permalink: /
 					<pre id="ascii-room" class="ascii-room ascii-desktop" aria-hidden="true">
    +-------------+                           +-------------------------+
    | ~ WEATHER ~ |                           |     ~ MY STATS ~        |
-   |             |                           | Blogged: <span class="asc-blog asc-data">...       </span>|
-   |     <span class="asc-accent asc-w-icon">☁</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |                           | Active: <span class="asc-streak asc-data">...       </span>   |
-   |             |                           | Commits:  <span class="asc-total asc-data">...       </span>    |
-   +-------------+                           | Push: <span class="asc-last asc-data">...     </span>      |
-                                             | Likes: <span class="asc-kudos asc-data">...       </span>       |
+   |  <span class="asc-w-sky asc-data">         </span>  |                           | Soton:   <span class="asc-temp asc-data">...           </span> |
+   |     <span class="asc-accent asc-w-icon">☁</span>     |                           | Active:  <span class="asc-streak asc-data">...          </span>  |
+   |   <span class="asc-w-lbl asc-data">...    </span>   |                           | Commits: <span class="asc-total asc-data">...       </span>     |
+   +-------------+                           | Push:    <span class="asc-last asc-data">...         </span>   |
+                                             | Likes:   <span class="asc-kudos asc-data">...       </span>     |
                                              +-------------------------+
 
-	          <span class="asc-act asc-data">loading...    </span>
-      <span class="asc-time-display">--:-- AM</span>            v                   <span class="asc-s-bub asc-accent">            </span>
-      <span class="asc-day">Saturday </span>          _O_                        .___.
-                        / | \                       | ♪ |
-                         / \                        .___.
+         <span class="asc-act asc-data">loading...              </span>                   <span class="asc-s-bub asc-accent">                    </span>
+      <span class="asc-time-display">--:-- AM</span>         <span class="asc-pose asc-p0" title="Click to change pose">                          </span>
+      <span class="asc-day">Saturday </span>        <span class="asc-pose asc-p1" title="Click to change pose">      _O_                 </span>      .___.
+                       <span class="asc-pose asc-p2" title="Click to change pose">     / | \                </span>      | ♪ |
+                       <span class="asc-pose asc-p3" title="Click to change pose">      / \          =^.^=  </span>      .___.
     _________________________________________________________________
     </pre>
 
 					<pre id="ascii-room-mob" class="ascii-room ascii-mobile" aria-hidden="true">
-+-------------+  +----------------------+
-| ~ WEATHER ~ |  |     ~ MY STATS ~     |
-|             |  | Blog: <span class="asc-blog asc-data">...       </span>|
-|     <span class="asc-accent asc-w-icon">☁</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |  | Active: <span class="asc-streak asc-data">...       </span>|
-|             |  | Push:  <span class="asc-last asc-data">...       </span>  |
-+-------------+  | Commits:  <span class="asc-total asc-data">...       </span> |
-                 | Likes: <span class="asc-kudos asc-data">...       </span>    |
-                 +----------------------+
++-----------+ +-------------------------+
+| ~WEATHER~ | |     ~ MY STATS ~        |
+| <span class="asc-w-sky asc-data">         </span> | | Soton:   <span class="asc-temp asc-data">...           </span> |
+|    <span class="asc-accent asc-w-icon">☁</span>    | | Active:  <span class="asc-streak asc-data">...          </span>  |
+|  <span class="asc-w-lbl asc-data">...    </span>  | | Commits: <span class="asc-total asc-data">...       </span>     |
++-----------+ | Push:    <span class="asc-last asc-data">...         </span>   |
+              | Likes:   <span class="asc-kudos asc-data">...       </span>     |
+              +-------------------------+
 
-	  <span class="asc-act asc-data">loading...    </span>
-<span class="asc-time-display">--:-- AM</span>           v
-<span class="asc-day">Saturday </span>         _O_
-                 / | \
-                  / \
+  <span class="asc-act asc-data">loading...              </span>
+<span class="asc-time-display">--:-- AM</span>           <span class="asc-pose asc-p0" title="Click to change pose">                    </span>
+<span class="asc-day">Saturday </span>          <span class="asc-pose asc-p1" title="Click to change pose">    _O_             </span>
+                   <span class="asc-pose asc-p2" title="Click to change pose">   / | \            </span>
+                   <span class="asc-pose asc-p3" title="Click to change pose">    / \             </span>
 
-         <span class="asc-s-bub asc-accent">            </span>
-	         .___.
-	         | ♪ |
-	         .___.
+         <span class="asc-s-bub asc-accent">                    </span>
+                 .___.
+                 | ♪ |
+                 .___.
+_________________________________________
     </pre>
 				</div>
 			</div>
@@ -367,7 +368,7 @@ permalink: /
 	<script src="js/dark.js?version=0.12" defer></script>
 	<script src="js/gist-loader.js" defer></script>
 	<script src="js/kudos.js" defer></script>
-	<script src="js/status-updates.js?v=2" defer></script>
+	<script src="js/status-updates.js?v=3" defer></script>
 	<script src="js/nav-transition.js" defer></script>
 	<script src="js/copy-feedback.js" defer></script>
 	<script src="js/copy-email.js" defer></script>
