@@ -37,6 +37,10 @@ A stacked bar chart showing the proportion of entries mentioning different peopl
 {: .caption}
 
 
+> You can see lots of these insights yourself by uploading your log to [indigo.spot/daylio](https://indigo.spot/daylio).
+
+
+
 ## A journal is an index
 
 A short entry doesn't need to record the entire day - it only needs to contain enough information to retrieve the memory later. 
@@ -95,6 +99,8 @@ Firstly, see [above](#your-journal-is-for-yourself). Secondly, some entries are 
 
 Very few of my 6,000 entries are interesting by themselves. Some are, but most are just fragments, a mood, an activity, a bedtime sentence. Together, though, they document friendships beginning and ending, problems gradually gaining and losing importance, and routines being started and stopped. None of those changes were set in stone when I wrote the first entry - and there was no entry labelled: "Here is what I am doing differently now." They only become visible when I can look backwards across thousands of ordinary days. 
 
+
+> Remember to visit [indigo.spot/daylio](https://indigo.spot/daylio).
 
 ## How I would start a journal today
 
