@@ -148,7 +148,6 @@ class StatusUpdates {
         this.ascTemps   = document.querySelectorAll('.asc-temp');
         this.ascKudos   = document.querySelectorAll('.asc-kudos');
         this.ascStreaks = document.querySelectorAll('.asc-streak');
-        this.ascTotals  = document.querySelectorAll('.asc-total');
         this.ascLasts   = document.querySelectorAll('.asc-last');
         this.desktopRoom = document.getElementById('ascii-room');
         this.mobileRoom  = document.getElementById('ascii-room-mob');
@@ -327,8 +326,8 @@ class StatusUpdates {
     }
 
     /* ── GitHub activity ─────────────────────────── */
-    async getCodingStreak() {
-        const cached = localStorage.getItem('codingStreak');
+    async getGithubProfile() {
+        const cached = localStorage.getItem('githubProfile');
         if (cached) {
             const parsed = JSON.parse(cached);
             if (Date.now() - parsed.timestamp < 60 * 60 * 1000 && parsed.data && parsed.data.createdAt) {
@@ -336,25 +335,15 @@ class StatusUpdates {
             }
         }
         try {
-            const res = await fetch(`${API_BASE}/github`);
-            if (!res.ok) throw new Error('Worker github fetch failed');
-            const data = await res.json();
-            if (data && data.createdAt) {
-                localStorage.setItem('codingStreak', JSON.stringify({ data, timestamp: Date.now() }));
-                return data;
-            }
-        } catch (e) {}
-
-        try {
             const res = await fetch('https://api.github.com/users/Lem0naise');
             if (res.ok) {
                 const user = await res.json();
-                const data = { createdAt: user.created_at, totalContributions: null };
-                localStorage.setItem('codingStreak', JSON.stringify({ data, timestamp: Date.now() }));
+                const data = { createdAt: user.created_at };
+                localStorage.setItem('githubProfile', JSON.stringify({ data, timestamp: Date.now() }));
                 return data;
             }
         } catch (e) {}
-        return { streak: 0 };
+        return {};
     }
 
     async getRecentGitHubActivity() {
@@ -381,7 +370,7 @@ class StatusUpdates {
         try {
             const [activity, githubData] = await Promise.all([
                 this.getRecentGitHubActivity(),
-                this.getCodingStreak()
+                this.getGithubProfile()
             ]);
 
             if (githubData.createdAt) {
@@ -396,12 +385,6 @@ class StatusUpdates {
                 this.updateAsciiFields(this.ascStreaks, activeStr, 13);
             } else {
                 this.updateAsciiFields(this.ascStreaks, '--', 13);
-            }
-
-            if (typeof githubData.totalContributions === 'number' && githubData.totalContributions > 0) {
-                this.updateAsciiFields(this.ascTotals, githubData.totalContributions.toLocaleString(), 10);
-            } else {
-                this.updateAsciiFields(this.ascTotals, '--', 10);
             }
 
             if (activity && activity.repo) {
