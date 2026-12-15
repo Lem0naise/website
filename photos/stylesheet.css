@@ -55,15 +55,15 @@
 }
 
 .photos-grid {
-    column-count: 2;
-    column-gap: 8px;
+    column-count: 1;
+    column-gap: 12px;
     /* Compact bento-box style */
     margin-top: 0rem;
 }
 
 .photo-item {
     break-inside: avoid;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     border-radius: 12px;
     overflow: hidden;
     position: relative;
@@ -193,7 +193,7 @@
     }
 
     .photos-grid {
-        column-count: 3;
+        column-count: 2;
         column-gap: 12px;
     }
 
@@ -209,10 +209,5 @@
 
     .photo-subtitle {
         font-size: 1.2rem;
-    }
-
-    .photos-grid {
-        column-count: 4;
-        column-gap: 12px;
     }
 }
