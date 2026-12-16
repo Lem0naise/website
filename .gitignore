@@ -1,6 +1,7 @@
 .DS_Store
 settings.json
 _site
+_drafts/
 .sass-cache
 .jekyll-cache
 .jekyll-metadata

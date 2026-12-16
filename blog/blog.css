@@ -185,7 +185,7 @@ h4,
 
 /* Shared */
 .np-excerpt {
-    font-family: var(--font-body), serif;
+    font-family: var(--font-body);
     color: var(--text-light);
     font-size: 15px;
     line-height: 1.5;
@@ -251,7 +251,7 @@ h4,
 }
 
 .np-duo-card h3 {
-    font-family: var(--font-body), serif;
+    font-family: var(--font-body);
     font-size: 22px;
     font-weight: 400;
     line-height: 1.2;
@@ -301,7 +301,7 @@ h4,
 }
 
 .np-trio-card h3 {
-    font-family: var(--font-body), serif;
+    font-family: var(--font-body);
     font-size: 17px;
     font-weight: 400;
     line-height: 1.2;
@@ -359,7 +359,7 @@ h4,
 }
 
 .np-river-text h3 {
-    font-family: var(--font-body), serif;
+    font-family: var(--font-body);
     font-size: 17px;
     font-weight: 400;
     line-height: 1.2;
@@ -432,7 +432,7 @@ h4,
 }
 
 .np-content.is-filtering .np-card-text h3 {
-    font-family: var(--font-body), serif;
+    font-family: var(--font-body);
     font-size: 17px;
     font-weight: 400;
     line-height: 1.2;

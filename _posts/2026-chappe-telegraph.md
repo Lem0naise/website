@@ -5,7 +5,7 @@ date: 2026-10-20 09:00:00 +0100
 author: Indigo Nolan
 permalink: /blog/first-cyber-attack
 image: https://parisianfields.com/wp-content/uploads/2017/10/scan_20171017.jpg
-tags: design
+tags: essay
 ---
 
 >Visit [chappe.indigo.spot](https://chappe.indigo.spot) for the demo!

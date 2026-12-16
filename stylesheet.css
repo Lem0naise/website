@@ -1,6 +1,3 @@
-/* Body / prose font — swap family name here + in --font-body to try alternatives */
-@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap');
-
 /* syne-mono-regular - latin */
 @font-face {
 	font-display: swap;
@@ -12,16 +9,13 @@
 	/* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
-/* im-fell-english-regular - latin */
+/* montaga-regular - latin */
 @font-face {
 	font-display: swap;
-	/* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	font-family: 'IM Fell English';
+	font-family: 'Montaga';
 	font-style: normal;
 	font-weight: 400;
-	src: url('/fonts/IMFellEnglish-Regular.ttf') format('truetype');	
-	/* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-	size-adjust: 110%;
+	src: url('/fonts/montaga-v14-latin-regular.woff2') format('woff2');
 }
 
 :root {
@@ -42,7 +36,7 @@
 	--border-colour: #222222;
 
 	--font-main: 'Syne Mono';
-	--font-body: 'IM Fell English', monospace, serif; /* mono to test if font loads correctly */
+	--font-body: 'Montaga', Georgia, 'Times New Roman', serif;
 	--font-small: var(--font-body); /* alias — prefer --font-body */
 
 	/* Aliases used by blog, photos, and music stylesheets */
@@ -719,7 +713,7 @@ main {
 
 .portfolio-intro {
 	margin: 0;
-	font-family: var(--font-body), serif;
+	font-family: var(--font-body);
 	font-size: 18px;
 	line-height: 1.6;
 	color: var(--text-light);
@@ -764,7 +758,7 @@ main {
 
 .project-summary {
 	margin: 0;
-	font-family: var(--font-body), serif;
+	font-family: var(--font-body);
 	font-size: 19px;
 	line-height: 1.65;
 	color: var(--text);
