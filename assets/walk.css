@@ -1381,6 +1381,49 @@ body.walk-page .contact-method:hover .project-icon {
 	fill: white;
 }
 
+/* Selective editorial surfaces: keep hairline borders, drop static shadows,
+   and un-box sections whose inner content already provides structure. */
+body.walk-page .mini-project,
+body.walk-page .writing-card,
+body.walk-page .contact-method {
+	box-shadow: none;
+}
+
+body.walk-page .mini-project:hover,
+body.walk-page .mini-project:focus-visible,
+body.walk-page .writing-card:hover,
+body.walk-page .writing-card:focus-visible {
+	box-shadow: none;
+	border-color: var(--accent);
+}
+
+html.dark-mode body.walk-page .mini-project:hover,
+html.dark-mode body.walk-page .mini-project:focus-visible,
+html.dark-mode body.walk-page .writing-card:hover,
+html.dark-mode body.walk-page .writing-card:focus-visible {
+	border-color: var(--accent-light);
+}
+
+body.walk-page .walk-workbench .about-room {
+	padding: 8px 0;
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+body.walk-page #about-more .about-item {
+	padding: 20px 0 4px;
+	background: transparent;
+	border: none;
+	border-top: 1px solid var(--border);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+body.walk-page #about-more .about-item:hover {
+	border-color: var(--border);
+}
+
 @media (max-width: 768px) {
 	body.walk-page .walk-section {
 		padding: 36px 16px;
@@ -1396,7 +1439,7 @@ body.walk-page .contact-method:hover .project-icon {
 	}
 
 	body.walk-page .walk-workbench .about-room {
-		padding: 16px 12px;
+		padding: 8px 0;
 	}
 
 	body.walk-page .ascii-mobile {
@@ -1405,7 +1448,7 @@ body.walk-page .contact-method:hover .project-icon {
 	}
 
 	body.walk-page #about-more .about-item {
-		padding: 18px 16px;
+		padding: 18px 0 4px;
 	}
 
 	body.walk-page .contact-methods {
