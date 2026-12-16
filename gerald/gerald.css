@@ -4,10 +4,17 @@
 }
 
 .gerald-header h1 {
-	font-size: 36px;
+	font-family: var(--font-main), monospace;
+	font-size: clamp(32px, 3.6vw, 42px);
 	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
 	margin: 0 0 8px;
 	color: var(--accent);
+}
+
+html.dark-mode .gerald-header h1 {
+	color: var(--accent-light);
 }
 
 .gerald-sub {

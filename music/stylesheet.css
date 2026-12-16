@@ -1,22 +1,32 @@
 /* Music Page Styles */
 
 .music-section {
-    padding-top: 40px;
+    padding-top: 24px;
     padding-bottom: 30px;
 }
 
-.page-intro {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto 2rem auto;
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
+#page-title {
+    max-width: 1008px;
+    margin: 0 auto 0.5rem;
+    padding: 0 24px;
+    box-sizing: border-box;
+    font-family: var(--font-main), monospace;
+    font-size: clamp(32px, 3.6vw, 42px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-align: left;
 }
 
-#page-title {
-    text-align: center;
-    margin-bottom: 0.5rem;
+html.dark-mode #page-title {
+    color: var(--accent-light);
+}
+
+@media (max-width: 768px) {
+    #page-title {
+        padding: 0 16px;
+    }
 }
 
 .music-list {

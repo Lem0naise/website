@@ -15,8 +15,12 @@
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.02em;
-    color: var(--text);
+    color: var(--accent);
     text-align: left;
+}
+
+html.dark-mode .blog-page-header h1 {
+    color: var(--accent-light);
 }
 
 .blog-header {
@@ -48,15 +52,6 @@ h4,
    (see the mobile media queries below). */
 .stream-title-compact {
     display: none;
-}
-
-.release-intro {
-    max-width: 620px;
-    margin: -4px auto 16px;
-    color: var(--text-light);
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.5;
 }
 
 /* Guides/notebook are plain navigation chips in the tag strip at every width. */
@@ -214,11 +209,6 @@ h4,
     color: var(--text-light);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-}
-
-.np-rule {
-    height: 2px;
-    background: var(--text);
 }
 
 .blog-list {
@@ -491,11 +481,6 @@ html.dark-mode .blog-list-thumb img {
     color: var(--accent-light);
 }
 
-.post-disclaimer {
-    font-style: italic;
-    font-size: 16px;
-}
-
 .post-meta {
     display: flex;
     justify-content: flex-start;
@@ -661,15 +646,6 @@ html.dark-mode .blog-list-thumb img {
     min-height: 80px;
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
-}
-
-.short-story-content p {
-    margin-bottom: 0.0em;
-    text-indent: 3em;
-}
-
-.short-story-content p:first-of-type {
-    text-indent: 0;
 }
 
 /* ── Short-story paged reader ── */
@@ -961,12 +937,6 @@ html.dark-mode .blog-list-thumb img {
     line-height: 1.4;
 }
 
-.column-2 {
-    columns: 2;
-    -webkit-columns: 2;
-    -moz-columns: 2;
-}
-
 .related-posts {
     font-family: var(--font-body);
     font-size: 21px;
@@ -1189,11 +1159,16 @@ html.dark-mode .blog-list-thumb img {
 }
 
 .stream-header h1 {
-    font-size: 48px;
+    font-family: var(--font-main), monospace;
+    font-size: clamp(32px, 3.6vw, 42px);
     font-weight: 700;
     margin: 0 0 16px;
     letter-spacing: -0.02em;
-    line-height: 1;
+    line-height: 1.08;
+    color: var(--accent);
+}
+
+html.dark-mode .stream-header h1 {
     color: var(--accent-light);
 }
 
@@ -1311,7 +1286,7 @@ html.dark-mode .blog-list-thumb img {
     }
 
     .stream-header h1 {
-        font-size: 36px;
+        font-size: clamp(32px, 3.6vw, 42px);
     }
 
     .stream-title-full {
@@ -1421,7 +1396,6 @@ html.dark-mode .blog-list-thumb img {
 .stream-content li {
     margin-bottom: 8px;
 }
-
 
 /* ═══════════════════════════════════════════════════
    POST COMMENTS (D1 comments)

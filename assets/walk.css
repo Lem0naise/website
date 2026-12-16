@@ -1,6 +1,4 @@
-/* ═══════════════════════════════════════════════════
-   THE WALK — homepage layout
-   ═══════════════════════════════════════════════════ */
+
 
 /* No fixed header here, so the hero can start at the very top of the page. */
 body.walk-page {
@@ -64,14 +62,6 @@ body.walk-page main {
 	pointer-events: none;
 }
 
-.walk-hero-inner {
-	position: relative;
-	z-index: 2;
-	width: min(720px, 92vw);
-	padding: 0 24px 6vh;
-	animation: walk-hero-in 0.9s ease both;
-}
-
 .walk-eyebrow {
 	margin: 0 0 8px;
 	font-family: var(--font-main), monospace;
@@ -91,19 +81,6 @@ body.walk-page main {
 	letter-spacing: -0.02em;
 	color: #f7f3ec;
 	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
-}
-
-.walk-headline {
-	margin: 0;
-	font-family: var(--font-main), monospace;
-	font-size: clamp(20px, 2.6vw, 28px);
-	line-height: 1.35;
-	color: rgba(247, 243, 236, 0.94);
-	text-wrap: balance;
-}
-
-.walk-headline span {
-	display: block;
 }
 
 /* ── Hero nav grid ── */
@@ -140,32 +117,6 @@ body.walk-page main {
 	transform: translateY(-2px);
 }
 
-.hero-nav-primary {
-	background: rgba(247, 243, 236, 0.92);
-	border-color: rgba(247, 243, 236, 0.95);
-}
-
-.hero-nav-primary .hero-nav-icon {
-	fill: #2a2226;
-}
-
-.hero-nav-primary .hero-nav-label {
-	color: #2a2226;
-}
-
-.hero-nav-primary:hover,
-.hero-nav-primary:focus-visible {
-	background: #f7f3ec;
-	border-color: #f7f3ec;
-}
-
-.hero-nav-icon {
-	width: 22px;
-	height: 22px;
-	fill: rgba(247, 243, 236, 0.85);
-	flex-shrink: 0;
-}
-
 .hero-nav-label {
 	font-family: var(--font-main), monospace;
 	font-size: 12px;
@@ -180,60 +131,6 @@ body.walk-page main {
    Delete this block (and the "hero-nav-words" class in
    index.html) to revert to the original card grid.
    ═══════════════════════════════════════════════════ */
-
-.hero-nav-words .hero-nav-card {
-	background: transparent;
-	border-color: transparent;
-	backdrop-filter: none;
-	-webkit-backdrop-filter: none;
-	box-shadow: none;
-	padding: 14px 8px;
-	border-radius: 0;
-}
-
-.hero-nav-words .hero-nav-card:hover,
-.hero-nav-words .hero-nav-card:focus-visible {
-	background: transparent;
-	border-color: transparent;
-	transform: none;
-}
-
-.hero-nav-words .hero-nav-icon {
-	display: none;
-}
-
-.hero-nav-words .hero-nav-label {
-	font-size: 22px;
-	font-weight: 600;
-	color: rgba(247, 243, 236, 0.97);
-	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.6);
-	text-decoration: none;
-	padding-bottom: 2px;
-	border-bottom: 1px solid transparent;
-	transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.hero-nav-words .hero-nav-card:hover .hero-nav-label,
-.hero-nav-words .hero-nav-card:focus-visible .hero-nav-label {
-	color: #f7f3ec;
-	border-bottom-color: #f7f3ec;
-}
-
-.hero-nav-words .hero-nav-primary {
-	background: transparent;
-	border-color: transparent;
-}
-
-.hero-nav-words .hero-nav-primary:hover,
-.hero-nav-words .hero-nav-primary:focus-visible {
-	background: transparent;
-	border-color: transparent;
-}
-
-.hero-nav-words .hero-nav-primary .hero-nav-label {
-	color: #f7f3ec;
-	font-weight: 700;
-}
 
 @keyframes walk-hero-in {
 	from {
@@ -292,9 +189,6 @@ body.walk-page main {
 	margin: 0 auto 20px;
 	max-width: 100%;
 }
-
-
-/* ── About on walk page ── */
 
 /* Neutralise legacy #about width rules from stylesheet.css so this
    section uses the same width/padding as the other walk sections. */
@@ -540,17 +434,6 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 	margin: 0 -4px 4px 12px;
 }
 
-.about-heading-row {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	margin: 0 0 32px;
-}
-
-.walk-section .about-heading-row h2 {
-	margin: 0;
-}
-
 .theme-toggle-inline {
 	appearance: none;
 	-webkit-appearance: none;
@@ -597,10 +480,6 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 		min-height: 100vh;
 		min-height: 100dvh;
 		align-items: flex-start;
-	}
-
-	.walk-hero-inner {
-		padding: 56px 24px 0;
 	}
 
 	#about {
@@ -661,17 +540,8 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 		padding: 12px 6px;
 	}
 
-	.hero-nav-icon {
-		width: 20px;
-		height: 20px;
-	}
-
 	.hero-nav-label {
 		font-size: 11px;
-	}
-
-	.hero-nav-words .hero-nav-label {
-		font-size: 19px;
 	}
 }
 
@@ -681,12 +551,6 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 		min-height: 65dvh;
 		align-items: flex-end;
 	}
-
-	.walk-hero-inner {
-		padding: 0 20px 5vh;
-		width: min(100%, 92vw);
-	}
-
 
 	.walk-section {
 		padding: 56px 16px;
@@ -704,16 +568,8 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 		grid-template-columns: 1fr;
 	}
 
-	.about-writing-grid {
-		grid-template-columns: 1fr;
-	}
-
 	.mini-project-thumb {
 		height: 120px;
-	}
-
-	.writing-card-thumb {
-		height: 110px;
 	}
 
 	.writing-list-item,
@@ -753,9 +609,6 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 }
 
 @media (max-width: 480px) {
-	.walk-headline {
-		font-size: clamp(17px, 4.6vw, 20px);
-	}
 
 	.walk-hero h1 {
 		font-size: 44px;
@@ -772,17 +625,8 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 		gap: 4px;
 	}
 
-	.hero-nav-icon {
-		width: 18px;
-		height: 18px;
-	}
-
 	.hero-nav-label {
 		font-size: 10px;
-	}
-
-	.hero-nav-words .hero-nav-label {
-		font-size: 17px;
 	}
 }
 
@@ -885,8 +729,7 @@ html.dark-mode .walk-cover--warm .walk-hero-scrim {
 	box-shadow: 0 2px 10px rgba(24, 18, 22, 0.12);
 }
 
-.warm-pill-nav .hero-nav-card,
-.warm-pill-nav .hero-nav-primary {
+.warm-pill-nav .hero-nav-card {
 	padding: 2px 0;
 	background: transparent;
 	border: none;
@@ -1136,15 +979,6 @@ html.dark-mode .warm-bio-card a:focus-visible {
 		color: var(--text);
 	}
 
-	.warm-mobile-nav a.warm-mobile-primary {
-		color: var(--accent);
-		font-weight: 700;
-	}
-
-	html.dark-mode .warm-mobile-nav a.warm-mobile-primary {
-		color: var(--accent-light);
-	}
-
 	.warm-bio-card {
 		background: var(--cover-card-bg);
 		backdrop-filter: none;
@@ -1155,12 +989,6 @@ html.dark-mode .warm-bio-card a:focus-visible {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-	.walk-hero-inner {
-		animation: none !important;
-		opacity: 1 !important;
-		transform: none !important;
-		transition: none !important;
-	}
 
 	.walk-hero-media img {
 		transform: none;
@@ -1214,40 +1042,30 @@ body.walk-page .section-separator::before {
 }
 
 /* Cards: Syne Mono body, crisp contrast titles, unclipped 16:9 thumbs */
-body.walk-page .mini-project,
-body.walk-page .writing-card {
+body.walk-page .mini-project {
 	border-radius: 10px;
 	background: var(--card-bg);
 }
 
-body.walk-page .mini-project-thumb,
-body.walk-page .writing-card-thumb {
+body.walk-page .mini-project-thumb {
 	height: 156px;
 	object-position: center;
 }
 
-body.walk-page .mini-project-name,
-body.walk-page .writing-card-title {
+body.walk-page .mini-project-name {
 	color: var(--text);
 	transition: color 0.2s ease;
 }
 
-body.walk-page .mini-project:hover .mini-project-name,
-body.walk-page .mini-project:focus-visible .mini-project-name,
-body.walk-page .writing-card:hover .writing-card-title,
-body.walk-page .writing-card:focus-visible .writing-card-title {
+body.walk-page .mini-project:hover .mini-project-name, body.walk-page .mini-project:focus-visible .mini-project-name {
 	color: var(--accent);
 }
 
-html.dark-mode body.walk-page .mini-project:hover .mini-project-name,
-html.dark-mode body.walk-page .mini-project:focus-visible .mini-project-name,
-html.dark-mode body.walk-page .writing-card:hover .writing-card-title,
-html.dark-mode body.walk-page .writing-card:focus-visible .writing-card-title {
+html.dark-mode body.walk-page .mini-project:hover .mini-project-name, html.dark-mode body.walk-page .mini-project:focus-visible .mini-project-name {
 	color: var(--accent-light);
 }
 
-body.walk-page .mini-project-desc,
-body.walk-page .writing-card-excerpt {
+body.walk-page .mini-project-desc {
 	font-family: var(--font-main), monospace;
 	font-size: 14px;
 	line-height: 1.55;
@@ -1395,70 +1213,18 @@ html.dark-mode body.walk-page #about-more .about-item a:focus-visible {
 	color: #fcfaf3;
 }
 
-/* Contact footer: kill blank 500px content-visibility stall & rainbow icons */
-body.walk-page #contact-info {
-	content-visibility: visible;
-	contain-intrinsic-size: auto;
-	padding: 44px 24px 52px;
-}
-
-body.walk-page .contact-content {
-	max-width: 960px;
-}
-
-body.walk-page .contact-content h2 {
-	font-size: 26px;
-	margin-bottom: 24px;
-}
-
-body.walk-page .contact-methods {
-	gap: 14px;
-}
-
-body.walk-page .contact-method {
-	border-radius: 10px;
-	padding: 11px 18px;
-}
-
-body.walk-page .contact-method:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 6px 16px var(--card-shadow);
-}
-
-body.walk-page .contact-method .project-icon {
-	animation: none;
-	fill: var(--accent);
-	transition: fill 0.2s ease;
-}
-
-html.dark-mode body.walk-page .contact-method .project-icon {
-	fill: var(--accent-light);
-}
-
-body.walk-page .contact-method:hover .project-icon {
-	fill: white;
-}
-
 /* Selective editorial surfaces: keep hairline borders, drop static shadows,
    and un-box sections whose inner content already provides structure. */
-body.walk-page .mini-project,
-body.walk-page .writing-card,
-body.walk-page .contact-method {
+body.walk-page .mini-project, body.walk-page .contact-method {
 	box-shadow: none;
 }
 
-body.walk-page .mini-project:hover,
-body.walk-page .mini-project:focus-visible,
-body.walk-page .writing-card:hover,
-body.walk-page .writing-card:focus-visible {
+body.walk-page .mini-project:hover, body.walk-page .mini-project:focus-visible {
 	box-shadow: none;
 	border-color: var(--accent);
 }
 
-html.dark-mode body.walk-page .mini-project:hover,
-html.dark-mode body.walk-page .mini-project:focus-visible,
-html.dark-mode body.walk-page .writing-card:hover,
-html.dark-mode body.walk-page .writing-card:focus-visible {
+html.dark-mode body.walk-page .mini-project:hover, html.dark-mode body.walk-page .mini-project:focus-visible {
 	border-color: var(--accent-light);
 }
 
@@ -1491,8 +1257,7 @@ body.walk-page #about-more .about-item:hover {
 		padding-top: 8px;
 	}
 
-	body.walk-page .mini-project-thumb,
-	body.walk-page .writing-card-thumb {
+	body.walk-page .mini-project-thumb {
 		height: 152px;
 	}
 
@@ -1507,16 +1272,5 @@ body.walk-page #about-more .about-item:hover {
 
 	body.walk-page #about-more .about-item {
 		padding: 18px 0 4px;
-	}
-
-	body.walk-page .contact-methods {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 10px;
-	}
-
-	body.walk-page .contact-method {
-		justify-content: center;
-		padding: 11px 12px;
 	}
 }

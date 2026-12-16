@@ -1,10 +1,6 @@
-/* Photography Page Styles */
+
 
 /* Photography intro section */
-.first-photo-section {
-    padding-top: 40px;
-    padding-bottom: 30px;
-}
 
 .photo-intro {
     text-align: center;
@@ -19,38 +15,32 @@
     color: var(--text-color);
 }
 
-.photo-subtitle {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin: 0;
-}
-
 /* Featured photos section */
-#photo-title {
-    font-size: 36px;
-    font-weight: 700;
-    margin: 5px 0 0;
-    color: var(--accent);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+.featured-photos {
+    padding-top: 24px;
 }
 
-#photo-title::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-light));
-    transform: translateX(-50%);
+#photo-title {
+    max-width: 1008px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    font-family: var(--font-main), monospace;
+    font-size: clamp(32px, 3.6vw, 42px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-align: left;
+}
+
+html.dark-mode #photo-title {
+    color: var(--accent-light);
 }
 
 @media (max-width: 768px) {
     #photo-title {
-        font-size: 28px;
+        padding: 0 16px;
     }
 }
 
@@ -205,9 +195,5 @@
 @media (min-width: 1224px) {
     .photo-intro h1 {
         font-size: 3rem;
-    }
-
-    .photo-subtitle {
-        font-size: 1.2rem;
     }
 }
