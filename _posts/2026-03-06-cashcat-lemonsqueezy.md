@@ -13,8 +13,6 @@ manual_related:
 excerpt: "Building a personal finance app is inherently ironic: you spend thousands of hours helping people save money, then have to ask them to hand some over."
 ---
 
-![Lemon Squeezy](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4uYx_DoWErNerik7UHbGir0AGcLdaDIA94aYwXJvPZw&s=10)
-
 Building a personal finance app is inherently ironic. You are spending thousands of hours constructing a tool designed to help people save money, and then - eventually - you have to ask those same people to hand some of that saved money over to you. But server costs don't pay themselves!
 
 I knew from the outset I didn't want to build a billing engine from scratch (why would you?). Dealing with global tax compliance, VAT MOSS, and currency conversion is a nightmare I wouldn't wish on anyone. So Stripe wouldn't cut it - I needed a Merchant of Record (MoR), not just a payment gateway. Enter [Lemon Squeezy](https://www.lemonsqueezy.com/).

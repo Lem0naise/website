@@ -975,9 +975,12 @@ html.dark-mode .blog-list-thumb img {
     border-bottom: none;
 }
 
-.related-post-title {
+.related-posts .related-post-title {
+    font-family: var(--font-main), monospace;
     font-size: 20px;
+    font-weight: 400;
     line-height: 1.3;
+    letter-spacing: -0.02em;
     color: var(--text);
     text-decoration: underline;
     text-decoration-color: transparent;
@@ -985,8 +988,8 @@ html.dark-mode .blog-list-thumb img {
     transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.related-post-title:hover,
-.related-post-title:focus-visible {
+.related-posts .related-post-title:hover,
+.related-posts .related-post-title:focus-visible {
     color: var(--accent-light);
     text-decoration-color: var(--accent-light);
 }
@@ -995,42 +998,64 @@ html.dark-mode .blog-list-thumb img {
     font-family: var(--font-main), monospace;
     font-size: 12px;
     color: var(--text-light);
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .post-footer-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
     flex-wrap: wrap;
     max-width: 66ch;
     margin: 24px auto 0;
     font-family: var(--font-main), monospace;
-    font-size: 21px;
 }
 
-.post-footer-actions .post-kudos-inner {
+.post-footer-actions .post-kudos-inner,
+.post-footer-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card-bg);
     color: var(--text-light);
-    transition: color 0.2s ease;
+    font-family: var(--font-main), monospace;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
 .post-footer-actions .post-kudos-inner:hover,
-.post-footer-actions .post-kudos-inner:active {
+.post-footer-actions .post-kudos-inner:focus-visible,
+.post-footer-link:hover,
+.post-footer-link:focus-visible {
+    border-color: var(--accent-light);
+    background: var(--accent-soft);
+    color: var(--accent);
     transform: none;
     box-shadow: none;
-    background: transparent;
-    border: none;
+}
+
+html.dark-mode .post-footer-actions .post-kudos-inner:hover,
+html.dark-mode .post-footer-actions .post-kudos-inner:focus-visible,
+html.dark-mode .post-footer-link:hover,
+html.dark-mode .post-footer-link:focus-visible {
+    color: var(--accent-light);
+}
+
+.post-footer-actions .post-kudos-inner .kudos-heart {
+    color: var(--accent);
+    font-size: 14px;
+    line-height: 1;
+}
+
+html.dark-mode .post-footer-actions .post-kudos-inner .kudos-heart {
     color: var(--accent-light);
 }
 
@@ -1043,23 +1068,6 @@ html.dark-mode .blog-list-thumb img {
 .post-footer-actions .post-kudos-inner .kudos-cta {
     font-size: inherit;
     color: inherit;
-}
-
-.post-footer-link {
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: var(--text-light);
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.post-footer-link:hover,
-.post-footer-link:focus-visible {
-    color: var(--accent-light);
 }
 
 .post-navigation {
@@ -1124,6 +1132,20 @@ html.dark-mode .blog-list-thumb img {
     .post-title {
         text-align: left;
         font-size: clamp(28px, 7vw, 34px);
+    }
+
+    .related-posts .related-post-title {
+        font-size: 17px;
+    }
+
+    .post-footer-actions {
+        gap: 6px;
+    }
+
+    .post-footer-actions .post-kudos-inner,
+    .post-footer-link {
+        padding: 6px 10px;
+        font-size: 11.5px;
     }
 
     .post-content {

@@ -3,9 +3,17 @@
 /* Photography intro section */
 
 .photo-intro {
-    text-align: center;
-    max-width: 600px;
+    text-align: left;
+    max-width: 1008px;
     margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .photo-intro {
+        padding: 0 16px;
+    }
 }
 
 .photo-intro h1 {
@@ -158,6 +166,8 @@ html.dark-mode #photo-title {
 }
 
 .copy-attribution {
+    display: inline-block;
+    vertical-align: baseline;
     margin-left: 0.4rem;
     padding: 0.2rem 0.45rem;
     border: 1px solid var(--border);

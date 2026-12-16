@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Montenegro - untamed peaks and coastal sun on a Balkan budget"
+title: "Montenegro road trip: mountains, culture, and beaches on a Balkan budget"
 date: 2026-06-23 08:00:00 +0000
 author: Indigo Nolan
 permalink: /blog/montenegro

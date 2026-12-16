@@ -10,7 +10,7 @@
 	<title>{{page.title}} - Indigo Nolan</title>
 	<link rel="stylesheet" href="{{ '/stylesheet.css' | relative_url }}?version=0.38">
 	<script src="{{ '/js/dark-init.js' | relative_url }}"></script>
-	<link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.22">
+	<link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.24">
 	<link rel="icon" type="image/x-icon" href="../../favicon.ico">
 
 	<meta name="description" content="{{page.description | default: page.excerpt | strip_html | normalize_whitespace | escape | truncate: 150}}" />
@@ -109,6 +109,12 @@
 			</div>
 			{% endif %}
 
+			<div class="post-footer-actions" role="group" aria-label="Post actions">
+				<button type="button" id="post-kudos-inner" class="post-footer-link post-kudos-inner" aria-label="Like this post"></button>
+				<button id="post-share-btn" class="post-footer-link" type="button" title="Copy link">Share</button>
+				<button id="post-contact-btn" class="post-footer-link" type="button" title="Copy email address">Contact</button>
+			</div>
+
 			{% assign maxRelated = 3 %}
 			{% assign relatedCount = 0 %}
 			{% assign relatedUrls = '' %}
@@ -153,12 +159,6 @@
 				</div>
 			</div>
 			{% endif %}
-
-			<div class="post-footer-actions">
-				<div id="post-kudos-inner" class="post-kudos-inner"></div>
-				<button id="post-share-btn" class="post-footer-link" type="button" title="Copy link">Share</button>
-				<button id="post-contact-btn" class="post-footer-link" type="button" title="Copy email address">Contact</button>
-			</div>
 
 			<section id="post-comments" class="post-comments" aria-labelledby="post-comments-heading" data-path="{{ page.url }}">
 				<h3 id="post-comments-heading">Comments</h3>
