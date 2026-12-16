@@ -12,26 +12,29 @@
         <title>{{ page.title }} - Indigo Nolan</title>
         
         <link rel="stylesheet" href="{{ '/stylesheet.css' | relative_url }}?version=0.26">
-        <link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.18">
+        <link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.20">
         <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
         
-        <meta name="description" content="{{ page.description | default: 'Personal portfolio and blog by Indigo Nolan, covering web apps, games, tools, and writing.' }}"/>
-        <meta name="keywords" content="{{ page.keywords | default: 'Indigo Nolan, portfolio, blog, web development, React, Next.js, games, tools, writing' }}"/>
+        <meta name="description" content="{{ page.description | default: 'Personal site, blog and research notes by Indigo Nolan — Computer Science student at Southampton.' }}"/>
+        <meta name="keywords" content="{{ page.keywords | default: 'Indigo Nolan, computer science, robotics, swarm robotics, explainable AI, web development, React, Next.js, blog, writing' }}"/>
         <meta name="author" content="{{ page.author | default: 'Indigo Nolan' }}"/>
         <link rel="canonical" href="{{ page.url | absolute_url }}">
         
         <script src="{{ '/js/dark-init.js' | relative_url }}"></script>
 		
+		{% assign og_image = page.image | default: site.image | default: '/assets/imgs/og-home.jpg' %}
 		<meta property="og:type" content="website">
 		<meta property="og:url" content="{{ page.url | absolute_url }}">
 		<meta property="og:title" content="{{ page.title | default: 'Indigo Nolan' }} - Indigo Nolan">
-		<meta property="og:description" content="{{ page.description | default: 'Personal portfolio and blog by Indigo Nolan, covering web apps, games, tools, and writing.' }}">
+		<meta property="og:description" content="{{ page.description | default: 'Personal site, blog and research notes by Indigo Nolan — Computer Science student at Southampton.' }}">
 		<meta property="og:site_name" content="Indigo Nolan">
+		<meta property="og:image" content="{{ og_image | absolute_url }}">
 		
 		<!-- Twitter -->
-		<meta name="twitter:card" content="summary">
+		<meta name="twitter:card" content="summary_large_image">
 		<meta name="twitter:title" content="{{ page.title | default: 'Indigo Nolan' }} - Indigo Nolan">
-		<meta name="twitter:description" content="{{ page.description | default: 'Personal portfolio and blog by Indigo Nolan, covering web apps, games, tools, and writing.' }}">
+		<meta name="twitter:description" content="{{ page.description | default: 'Personal site, blog and research notes by Indigo Nolan — Computer Science student at Southampton.' }}">
+		<meta name="twitter:image" content="{{ og_image | absolute_url }}">
 		
 
         <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | relative_url }}">

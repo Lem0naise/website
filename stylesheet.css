@@ -19,15 +19,15 @@
 }
 
 :root {
-	--background: #fcfaf3;
-	--text: #2d2d2d;
-	--text-light: #666;
-	--accent: #8b5a83;
-	--accent-light: #a67ca0;
-	--accent-soft: #f0e6ed;
-	--border: #e8e6e0;
-	--card-bg: #ffffff;
-	--method-bg: #fff4fc;
+	--background: #efe7e8;
+	--text: #2a2426;
+	--text-light: #63575b;
+	--accent: #7e4c6f;
+	--accent-light: #8f5d84;
+	--accent-soft: #e7d9df;
+	--border: #dcd0d4;
+	--card-bg: #f9f5f5;
+	--method-bg: #f0e4e7;
 	--card-shadow: rgba(0, 0, 0, 0.08);
 	--hover-shadow: rgba(0, 0, 0, 0.12);
 	--success: #7c9885;
@@ -754,8 +754,8 @@ html.dark-mode .portfolio-intro .project-more-link {
 }
 
 .project-entry {
-	padding: 28px 0;
-	border-bottom: 1px solid var(--border);
+	padding: 26px 0;
+	border-bottom: none;
 }
 
 .project-entry:first-child {
@@ -2408,7 +2408,7 @@ html.dark-mode .contact-method:hover .project-icon {
    ═══════════════════════════════════════════════════ */
 
 .site-topbar {
-	--site-pill-border: rgba(139, 90, 131, 0.20);
+	--site-pill-border: rgba(126, 76, 111, 0.20);
 	max-width: 1280px;
 	margin: 0 auto;
 	padding: 14px 24px;

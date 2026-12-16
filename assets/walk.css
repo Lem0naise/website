@@ -4,10 +4,10 @@
 
 /* No fixed header here, so the hero can start at the very top of the page. */
 body.walk-page {
-	--cover-card-bg: rgba(240, 228, 236, 0.87);
-	--cover-card-border: rgba(139, 90, 131, 0.24);
-	--cover-nav-bg: rgba(252, 250, 243, 0.94);
-	--cover-nav-border: rgba(45, 45, 45, 0.10);
+	--cover-card-bg: rgba(240, 231, 232, 0.88);
+	--cover-card-border: rgba(126, 76, 111, 0.24);
+	--cover-nav-bg: rgba(249, 245, 245, 0.94);
+	--cover-nav-border: rgba(42, 36, 38, 0.12);
 }
 
 html.dark-mode body.walk-page {
@@ -435,7 +435,6 @@ body.walk-page main {
 .writing-list {
 	display: flex;
 	flex-direction: column;
-	border-top: 1px solid var(--border);
 }
 
 .writing-list-item {
@@ -444,8 +443,8 @@ body.walk-page main {
 	grid-template-areas: "date main thumb";
 	gap: 14px;
 	align-items: start;
-	padding: 12px 0;
-	border-bottom: 1px solid var(--border);
+	padding: 13px 0;
+	border-bottom: none;
 	text-decoration: none;
 	color: inherit;
 }
@@ -724,7 +723,7 @@ html.dark-mode .writing-list-item:focus-visible .writing-list-title {
 			"date thumb"
 			"main thumb";
 		gap: 3px 10px;
-		padding: 11px 0;
+		padding: 12px 0;
 	}
 
 	.writing-list-item:not(.has-thumb) {
@@ -910,15 +909,6 @@ html.dark-mode .walk-cover--warm .walk-hero-scrim {
 	font-weight: 400;
 	letter-spacing: 0.03em;
 	color: var(--text);
-}
-
-.warm-pill-nav .hero-nav-primary .hero-nav-label {
-	color: var(--accent);
-	font-weight: 700;
-}
-
-html.dark-mode .warm-pill-nav .hero-nav-primary .hero-nav-label {
-	color: var(--accent-light);
 }
 
 .warm-pill-sep {

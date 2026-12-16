@@ -232,8 +232,8 @@ h4,
     grid-template-areas: "date main";
     gap: 14px;
     align-items: start;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    border-bottom: none;
     text-decoration: none;
     color: inherit;
 }
@@ -254,7 +254,11 @@ h4,
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--text-light);
+    color: rgba(45, 45, 45, 0.50);
+}
+
+html.dark-mode .blog-list-date {
+    color: rgba(252, 250, 243, 0.48);
 }
 
 .blog-list-main {
@@ -264,10 +268,11 @@ h4,
 
 .blog-list-main h3 {
     margin: 0;
-    font-family: var(--font-body);
+    font-family: var(--font-main), monospace;
     font-size: 20px;
     font-weight: 400;
-    line-height: 1.25;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
     color: var(--text);
     transition: color 0.2s ease;
 }
@@ -278,12 +283,26 @@ h4,
 }
 
 .blog-list-main .np-excerpt {
-    margin: 3px 0 5px;
+    margin: 4px 0 6px;
     max-width: 70ch;
     font-size: 14px;
+    line-height: 1.45;
+    color: rgba(45, 45, 45, 0.62);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+html.dark-mode .blog-list-main .np-excerpt {
+    color: rgba(252, 250, 243, 0.60);
+}
+
+.blog-list-item .np-meta {
+    color: rgba(45, 45, 45, 0.50);
+}
+
+html.dark-mode .blog-list-item .np-meta {
+    color: rgba(252, 250, 243, 0.48);
 }
 
 .blog-list-thumb {
@@ -310,6 +329,10 @@ h4,
     transform: scale(1.04);
 }
 
+html.dark-mode .blog-list-thumb img {
+    filter: brightness(0.9) contrast(0.96);
+}
+
 @media (max-width: 640px) {
     .blog-page-header {
         padding: 16px 16px 0;
@@ -328,18 +351,20 @@ h4,
     }
 
     .rss-btn {
-        padding: 4px 10px;
+        padding: 3px 9px;
         font-size: 11px;
+        margin-left: 0;
     }
 
     .tag-strip {
         gap: 5px;
-        padding: 0 8px;
+        padding: 0;
         margin-bottom: 10px;
     }
 
-    .tag-chip {
-        padding: 4px 10px;
+    .tag-chip,
+    .chip-link {
+        padding: 3px 9px;
         font-size: 11px;
     }
 
@@ -358,7 +383,7 @@ h4,
             "date thumb"
             "main thumb";
         gap: 3px 12px;
-        padding: 12px 0;
+        padding: 14px 0;
     }
 
     .blog-list-item:not(.has-thumb) {
@@ -374,7 +399,8 @@ h4,
     }
 
     .blog-list-main h3 {
-        font-size: 18px;
+        font-size: 17px;
+        line-height: 1.26;
     }
 
     .blog-list-main .np-excerpt {
