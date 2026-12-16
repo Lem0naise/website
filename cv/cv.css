@@ -37,7 +37,7 @@ body.cv-page .cv-intro {
 	font-size: 17px;
 	line-height: 1.58;
 	color: var(--text-light);
-	max-width: 62ch;
+	max-width: 78ch;
 }
 
 body.cv-page .cv-actions {
@@ -78,6 +78,31 @@ body.cv-page .download-link--primary {
 
 body.cv-page .download-link--primary .project-icon {
 	fill: #fcfaf3;
+}
+
+html.dark-mode body.cv-page .download-link--primary {
+	background: var(--accent-light);
+	border-color: var(--accent-light);
+	color: #242022;
+}
+
+html.dark-mode body.cv-page .download-link--primary .project-icon {
+	fill: #242022;
+}
+
+html.dark-mode body.cv-page .download-link--primary::before {
+	background: var(--accent-light);
+}
+
+html.dark-mode body.cv-page .download-link--primary:hover,
+html.dark-mode body.cv-page .download-link--primary:focus-visible {
+	color: #242022;
+	border-color: var(--accent-light);
+}
+
+html.dark-mode body.cv-page .download-link--primary:hover .project-icon,
+html.dark-mode body.cv-page .download-link--primary:focus-visible .project-icon {
+	fill: #242022;
 }
 
 /* ── Section headings ── */
@@ -472,7 +497,6 @@ html.dark-mode body.cv-page .cv-colophon a {
 	}
 
 	body.cv-page .cv-intro {
-		font-size: 15px;
 		margin-bottom: 12px;
 	}
 
@@ -538,7 +562,7 @@ html.dark-mode body.cv-page .cv-colophon a {
 	}
 
 	body.cv-page .cv-timeline {
-		padding-left: 18px;
+		padding-left: 24px;
 		gap: 12px;
 		margin-bottom: 24px;
 	}
@@ -548,7 +572,7 @@ html.dark-mode body.cv-page .cv-colophon a {
 	}
 
 	body.cv-page .cv-role-card::before {
-		left: -16px;
+		left: -20px;
 		top: 5px;
 	}
 

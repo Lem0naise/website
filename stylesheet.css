@@ -717,8 +717,20 @@ main {
 	font-family: var(--font-body);
 	font-size: 17px;
 	line-height: 1.58;
-	max-width: 62ch;
+	max-width: 78ch;
 	color: var(--text-light);
+}
+
+.portfolio-intro .project-more-link {
+	font-family: inherit;
+	font-size: inherit;
+	color: var(--accent);
+	border-bottom-color: var(--accent);
+}
+
+html.dark-mode .portfolio-intro .project-more-link {
+	color: var(--accent-light);
+	border-bottom-color: var(--accent-light);
 }
 
 .content-section .projects-group-label {
@@ -776,8 +788,8 @@ main {
 }
 
 .project-inline-link {
-	font-size: 1.2em;
-	margin: 0 4px;
+	font-size: 0.94em;
+	margin: 0;
 }
 
 .project-more-link {
@@ -1409,7 +1421,7 @@ html.dark-mode .project-more-link {
 
 	.section-content {
 		max-width: 100vw;
-		line-height: 1;
+		line-height: 1.6;
 	}
 
 	.content-section h2 {
@@ -1459,6 +1471,10 @@ body.portfolio-page .content-section {
 @media (max-width: 768px) {
 	body.portfolio-page .content-section {
 		padding: 16px 14px 36px;
+	}
+
+	.portfolio-header {
+		padding-bottom: 14px;
 	}
 }
 

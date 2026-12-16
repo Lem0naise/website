@@ -10,6 +10,10 @@ observations."
 
 {% assign visible = site.posts | where_exp: "p", "p.hidden != true" %}
 
+<header class="blog-page-header">
+    <h1>Blog</h1>
+</header>
+
 <div class="blog-header">
     <div class="tag-strip" role="toolbar" aria-label="Filter by tag">
         <button class="tag-chip active" data-tag="all" aria-pressed="true">all</button>

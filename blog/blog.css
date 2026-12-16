@@ -2,10 +2,27 @@
    BLOG INDEX — header, controls, cards
    ═══════════════════════════════════════════════════ */
 
+.blog-page-header {
+    max-width: 1008px;
+    margin: 0 auto;
+    padding: 24px 24px 0;
+}
+
+.blog-page-header h1 {
+    margin: 0 0 16px;
+    font-family: var(--font-main), monospace;
+    font-size: clamp(32px, 3.6vw, 42px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-align: left;
+}
+
 .blog-header {
-    text-align: center;
-    padding: 10px 0 10px;
-    max-width: 1040px;
+    text-align: left;
+    padding: 0 24px 10px;
+    max-width: 1008px;
     margin: 0 auto;
 }
 
@@ -52,11 +69,11 @@ h4,
 .tag-strip {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 6px;
     margin-bottom: 14px;
-    padding: 0 16px;
+    padding: 0;
 }
 
 .rss-btn {
@@ -178,9 +195,9 @@ h4,
    ═══════════════════════════════════════════════════ */
 
 .np-content {
-    max-width: 880px;
+    max-width: 1008px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
 }
 
 .np-excerpt {
@@ -294,8 +311,16 @@ h4,
 }
 
 @media (max-width: 640px) {
+    .blog-page-header {
+        padding: 16px 16px 0;
+    }
+
+    .blog-page-header h1 {
+        margin-bottom: 12px;
+    }
+
     .blog-header {
-        padding: 5px 16px 5px;
+        padding: 0 16px 5px;
     }
 
     .blog-header h1 {
@@ -320,6 +345,10 @@ h4,
 
     .np-content {
         padding: 0 16px;
+    }
+
+    .tag-strip {
+        padding: 0;
     }
 
     .blog-list-item,
