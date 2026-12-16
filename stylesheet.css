@@ -2299,73 +2299,75 @@ sup[id^="fnref"] a:hover {
 .stream-content li {
     margin-bottom: 8px;
 }
-/* Portfolio contact section fixes */
-body.portfolio-page #contact-info {
+
+/* Consistent contact footer across pages */
+#contact-info {
 	content-visibility: visible;
 	contain-intrinsic-size: auto;
 	padding: 44px 24px 52px;
 }
 
-body.portfolio-page .contact-content {
+.contact-content {
 	max-width: 960px;
 }
 
-body.portfolio-page .contact-content h2 {
+.contact-content h2 {
 	font-size: 26px;
 	margin-bottom: 24px;
 }
 
-body.portfolio-page .contact-methods {
+.contact-methods {
 	gap: 14px;
 }
 
-body.portfolio-page .contact-method {
+.contact-method {
 	border-radius: 10px;
 	padding: 11px 18px;
 	box-shadow: none;
 }
 
-body.portfolio-page .contact-method:hover {
+.contact-method:hover {
 	transform: translateY(-2px);
 	box-shadow: 0 6px 16px var(--card-shadow);
 }
 
-body.portfolio-page .contact-method .project-icon {
+.contact-method .project-icon {
 	animation: none;
 	fill: var(--accent);
 	transition: fill 0.2s ease;
 }
 
-body.portfolio-page .contact-method:hover .project-icon {
+.contact-method:hover .project-icon {
 	fill: white;
 }
 
-html.dark-mode body.portfolio-page #contact-info {
+html.dark-mode .contact-info-section {
 	--accent-soft: #31292d;
 	--border: rgba(252, 250, 243, 0.12);
+	--method-bg: #352d31;
 }
 
-html.dark-mode body.portfolio-page .contact-method {
+html.dark-mode .contact-method {
 	background: #352d31;
 	border-color: rgba(252, 250, 243, 0.12);
 }
 
-html.dark-mode body.portfolio-page .contact-method .project-icon {
+html.dark-mode .contact-method .project-icon {
 	fill: var(--accent-light);
 }
 
-html.dark-mode body.portfolio-page .contact-method:hover .project-icon {
+html.dark-mode .contact-method:hover .project-icon {
 	fill: white;
 }
 
 @media (max-width: 768px) {
-	body.portfolio-page .contact-methods {
+	.contact-methods {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 10px;
 	}
 
-	body.portfolio-page .contact-method {
+	.contact-method {
 		justify-content: center;
 		padding: 11px 12px;
 	}
