@@ -8,26 +8,26 @@ layout: null
     <meta name="google-site-verification" content="Mjwi8fp-GIfDM41jXFYDAS7nCmwb3fSguVAirwzQ6Yk" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
-    <title>CV - Indigo Nolan | Resume & Professional Experience</title>
-    <link rel="stylesheet" href="/stylesheet.css?version=0.25">
-	<link rel ='stylesheet' href="cv.css">
+    <title>Experience — Indigo Nolan | CV &amp; Resume</title>
+    <link rel="stylesheet" href="/stylesheet.css?version=0.27">
+	<link rel='stylesheet' href="cv.css?version=2.3">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="canonical" href="https://indigo.spot/cv/">
-    <meta name="description" content="Professional CV and resume of Indigo Nolan, web developer and computer science student." />
-    <meta name="keywords" content="Indigo Nolan, CV, resume, web developer, computer science, portfolio" />
+    <meta name="description" content="Experience, CV and resume of Indigo Nolan — computer science student at Southampton and software engineer joining Netcraft in 2027." />
+    <meta name="keywords" content="Indigo Nolan, experience, CV, resume, software engineer, web developer, computer science, portfolio" />
     <meta name="author" content="Indigo Nolan" />
     <script src="../js/dark-init.js"></script>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://indigo.spot/cv/">
-    <meta property="og:title" content="CV - Indigo Nolan">
-    <meta property="og:description" content="Professional CV and resume of Indigo Nolan.">
+    <meta property="og:title" content="Experience — Indigo Nolan | CV &amp; Resume">
+    <meta property="og:description" content="Experience, CV and resume of Indigo Nolan — computer science student at Southampton and software engineer joining Netcraft in 2027.">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="CV - Indigo Nolan">
-    <meta name="twitter:description" content="Professional CV and resume of Indigo Nolan.">
+    <meta name="twitter:title" content="Experience — Indigo Nolan | CV &amp; Resume">
+    <meta name="twitter:description" content="Experience, CV and resume of Indigo Nolan — computer science student at Southampton and software engineer joining Netcraft in 2027.">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -37,7 +37,7 @@ layout: null
             "name": "Indigo Nolan",
             "jobTitle": "Web Developer",
             "url": "https://indigo.spot/cv",
-            "description": "Professional CV and resume",
+            "description": "Experience, CV and resume of Indigo Nolan",
             "sameAs": [
                 "https://github.com/Lem0naise"
             ]
@@ -45,96 +45,63 @@ layout: null
     </script>
 </head>
 
-<body class="has-sidebar">
+<body class="cv-page">
     <a class="skip-link" href="#cont">Skip to content</a>
-    <header id="header">
-        <div class="header-content">
-            <a class="logo" href='../'>Indigo Nolan</a>
-            <nav id="menu" aria-label="Primary">
-                <a href="../" class="tab tab-home">Home</a>
-                <a href="/cv/" class="tab tab-resume active" aria-current="page">Resume</a>
-                <a href="../portfolio" class="tab">Projects</a>
-                <a href="../blog" class="tab">Blog</a>
-                <button type="button" class="tab tab-svg" aria-label="Toggle dark mode" onclick="toggle()">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-						<path id='toggle-button'
-							d="M12 2A9.91 9.91 0 0 0 9 2.46A10 10 0 0 1 9 21.54A10 10 0 1 0 12 2Z" />
-					</svg>
-                </button>
-            </nav>
-        </div>
-    </header>
-
-    <nav class="nav-sidebar" id="nav-sidebar" aria-label="Site navigation">
-        <a href="/" class="sidebar-card" data-path="/">
-            <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-home"/></svg>
-            <span>Home</span>
-        </a>
-        <a href="/portfolio" class="sidebar-card" data-path="/portfolio">
-            <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-monitor"/></svg>
-            <span>Projects</span>
-        </a>
-        <a href="/blog" class="sidebar-card" data-path="/blog">
-            <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-notebook"/></svg>
-            <span>Blog</span>
-        </a>
-        <a href="/#about" class="sidebar-card">
-            <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-person"/></svg>
-            <span>About Me</span>
-        </a>
-        <a href="/cv" class="sidebar-card" data-path="/cv" aria-current="page">
-            <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-phone"/></svg>
-            <span>CV &amp; Contact</span>
-        </a>
-        <a href="/photos" class="sidebar-card" data-path="/photos">
-            <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-camera"/></svg>
-            <span>Photos</span>
-        </a>
-        <a href="https://github.com/Lem0naise" target="_blank" rel="noopener" class="sidebar-card">
-            <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-github"/></svg>
-            <span>GitHub</span>
-        </a>
-    </nav>
-
-    <main id="cont">
+    {% include site-header.html active="cv" %}
+<main id="cont">
         <section class="content-section">
             <div class="section-content">
-
-                <div class="cv-actions">
-                    <a href="../portfolio/IndigoNolan-Resume.pdf" download target="_blank" class="download-link" rel="noopener">
-                        <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-download"/></svg>
-                        <span>Download CV</span>
-                    </a>
-                    <a href="https://github.com/Lem0naise" target="_blank" class="download-link" rel="noopener">
-                        <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-github"/></svg>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="https://linkedin.com/in/indigonolan" target="_blank" class="download-link" rel="noopener">
-                        <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-linkedin"/></svg>
-                        <span>LinkedIn</span>
-                    </a>
-                    <button type="button" id="copy-email" data-user="cv" data-domain="indigonolan.com" class="download-link" aria-label="Copy email address">
-                        <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-email"/></svg>
-                        <span>Email</span>
-                    </button>
-                </div>
+                <header class="cv-page-header">
+                    <h1>Experience</h1>
+                    <p class="cv-intro">Computer Science student at Southampton, joining Netcraft as a SWE in 2027.</p>
+                    <div class="cv-actions">
+                        <a href="../portfolio/IndigoNolan-Resume.pdf" download target="_blank" class="download-link download-link--primary" rel="noopener">
+                            <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-download"/></svg>
+                            <span>Download CV</span>
+                        </a>
+                        <a href="https://github.com/Lem0naise" target="_blank" class="download-link" rel="noopener">
+                            <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-github"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com/in/indigonolan" target="_blank" class="download-link" rel="noopener">
+                            <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-linkedin"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <button type="button" id="copy-email" data-user="cv" data-domain="indigonolan.com" class="download-link" aria-label="Copy email address">
+                            <svg class='project-icon' aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-email"/></svg>
+                            <span>Email</span>
+                        </button>
+                    </div>
+                </header>
 
                 <div id="cv-rendered-content" class="cv-html-container">
                     {{ site.data.rendered_cv | default: "Download the PDF above if the preview is unavailable." }}
                 </div>
-
             </div>
         </section>
     </main>
 
-    <!-- Contact Info -->
-    <div class="section-separator"></div>
-    <section id="contact-info" class="contact-info-section">
-        <div class="contact-content"></div>
-    </section>
-
     <script src="../js/dark.js" defer></script>
-    <script src="/js/nav-transition.js" defer></script>
+    <script>
+        (function () {
+            function initSkillsToggle() {
+                var details = document.querySelector('.cv-skills-panel');
+                if (!details || details.dataset.mobileReady) return;
+                details.dataset.mobileReady = '1';
+                var mq = window.matchMedia('(max-width: 768px)');
+                function sync(e) {
+                    if (e.matches) details.removeAttribute('open');
+                    else details.setAttribute('open', '');
+                }
+                sync(mq);
+                if (mq.addEventListener) mq.addEventListener('change', sync);
+                else if (mq.addListener) mq.addListener(sync);
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSkillsToggle);
+            else initSkillsToggle();
+            document.addEventListener('cv-rendered', initSkillsToggle);
+        })();
+    </script>
     <script src="/js/copy-feedback.js" defer></script>
     <script src="/js/copy-email.js" defer></script>
     {% unless site.data.rendered_cv %}
@@ -150,6 +117,7 @@ layout: null
                 
                 const parser = new CVParser();
                 target.innerHTML = parser.parse(rawTex);
+                document.dispatchEvent(new Event('cv-rendered'));
             } catch (error) {
                 console.error("Error generating CV:", error);
                 target.innerHTML = "<p style='color:red;text-align:center;'>Unable to load live CV. Please use the download button above.</p>";

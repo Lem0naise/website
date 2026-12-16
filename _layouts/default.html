@@ -11,7 +11,7 @@
         <link rel="preload" href="{{ '/fonts/syne-mono-v15-latin-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
         <title>{{ page.title }} - Indigo Nolan</title>
         
-        <link rel="stylesheet" href="{{ '/stylesheet.css' | relative_url }}?version=0.25">
+        <link rel="stylesheet" href="{{ '/stylesheet.css' | relative_url }}?version=0.26">
         <link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.17">
         <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
         
@@ -50,58 +50,10 @@
         </script>
     </head>
     
-    <body class="has-sidebar">
+    <body>
         <a class="skip-link" href="#main-content">Skip to content</a>
-        <header id="header">
-            <div class="header-content">
-                <a class="logo" href='{{ "/" | relative_url }}'>Indigo Nolan</a>
-                <nav id="menu" aria-label="Primary">
-                    <a href="{{ "/" | relative_url }}" class="tab tab-home">Home</a>
-                    <a href="/cv/" class="tab tab-resume">Resume</a>
-                    <a href="{{ "/portfolio/" | relative_url }}" class="tab">Projects</a>
-                    <a href="{{ "/blog/" | relative_url }}" class="tab {% if page.url == '/blog/' %}active{% endif %}">Blog</a>
-                    <button type="button" class="tab tab-svg" aria-label="Toggle dark mode" onclick="toggle()">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-						<path id='toggle-button'
-							d="M12 2A9.91 9.91 0 0 0 9 2.46A10 10 0 0 1 9 21.54A10 10 0 1 0 12 2Z" />
-					</svg>
-                    </button>
-                </nav>
-            </div>
-        </header>
-
-        <nav class="nav-sidebar" id="nav-sidebar">
-            <a href="/" class="sidebar-card" data-path="/">
-                <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-home"/></svg>
-                <span>Home</span>
-            </a>
-            <a href="/portfolio" class="sidebar-card" data-path="/portfolio">
-                <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-monitor"/></svg>
-                <span>Projects</span>
-            </a>
-            <a href="/blog" class="sidebar-card" data-path="/blog">
-                <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-notebook"/></svg>
-                <span>Blog</span>
-            </a>
-            <a href="/#about" class="sidebar-card">
-                <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-person"/></svg>
-                <span>About Me</span>
-            </a>
-            <a href="/cv" class="sidebar-card" data-path="/cv">
-                <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-phone"/></svg>
-                <span>CV &amp; Contact</span>
-            </a>
-            <a href="/photos" class="sidebar-card" data-path="/photos">
-                <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-camera"/></svg>
-                <span>Photos</span>
-            </a>
-            <a href="https://github.com/Lem0naise" target="_blank" rel="noopener" class="sidebar-card">
-                <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-github"/></svg>
-                <span>GitHub</span>
-            </a>
-        </nav>
-
-        <main id="main-content">
+    {% assign active_nav = '' %}{% if page.url == '/blog/' %}{% assign active_nav = 'blog' %}{% endif %}{% include site-header.html active=active_nav %}
+<main id="main-content">
             {{ content }}
         </main>
 
@@ -132,7 +84,6 @@
         
         <script src="{{ '/js/dark.js' | relative_url }}" defer></script>
         <script src="{{ '/js/themes.js' | relative_url }}" defer></script>
-        <script src="{{ '/js/nav-transition.js' | relative_url }}" defer></script>
         <script src="{{ '/js/copy-feedback.js' | relative_url }}" defer></script>
         <script src="{{ '/js/copy-email.js' | relative_url }}" defer></script>
     </body>
