@@ -6,10 +6,10 @@
     </a>
     <a class="site-pill-link{% if include.active == 'portfolio' %} is-active{% endif %}" href="{{ '/portfolio/' | relative_url }}"{% if include.active == 'portfolio' %} aria-current="page"{% endif %}>Projects</a>
     <a class="site-pill-link{% if include.active == 'blog' %} is-active{% endif %}" href="{{ '/blog/' | relative_url }}"{% if include.active == 'blog' %} aria-current="page"{% endif %}>Blog</a>
-    <a class="site-pill-link{% if include.active == 'cv' %} is-active{% endif %}" href="{{ '/cv/' | relative_url }}"{% if include.active == 'cv' %} aria-current="page"{% endif %}>Experience</a>
+    <a class="site-pill-link{% if include.active == 'cv' %} is-active{% endif %}" href="{{ '/cv/' | relative_url }}"{% if include.active == 'cv' %} aria-current="page"{% endif %}><span class="site-pill-label-long">Experience</span><span class="site-pill-label-short">CV</span></a>
     <a class="site-pill-link{% if include.active == 'photos' %} is-active{% endif %}" href="{{ '/photos/' | relative_url }}"{% if include.active == 'photos' %} aria-current="page"{% endif %}>Photos</a>
     <span class="site-pill-sep" aria-hidden="true"></span>
-    <a class="site-icon-link" href="https://github.com/Lem0naise" target="_blank" rel="noopener" aria-label="GitHub">
+    <a class="site-icon-link site-github-link" href="https://github.com/Lem0naise" target="_blank" rel="noopener" aria-label="GitHub">
       <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-github"/></svg>
     </a>
     <button type="button" class="site-theme-btn" aria-label="Toggle dark mode" onclick="toggle()">

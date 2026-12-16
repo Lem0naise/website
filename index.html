@@ -15,7 +15,7 @@ permalink: /
 	<title>Indigo Nolan</title>
 	<link rel="stylesheet" href="stylesheet.css?version=0.27">
 	<link rel="stylesheet" href="assets/room.css?version=0.13">
-	<link rel="stylesheet" href="assets/walk.css?version=0.30">
+	<link rel="stylesheet" href="assets/walk.css?version=0.31">
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
 	<script src="/js/dark-init.js"></script>
 	<link rel="canonical" href="https://indigo.spot/">
@@ -193,18 +193,18 @@ permalink: /
 						<a class="about-writing-more" href="./blog">All posts &rarr;</a>
 					</div>
 
-					<div class="about-writing-grid" role="list" aria-labelledby="about-writing-heading">
+					<div class="writing-list" role="list" aria-labelledby="about-writing-heading">
 						{% for post in visible_posts limit:3 %}
-						<a class="writing-card" role="listitem" href="{{ post.url | relative_url }}">
-							{% if post.image %}
-							<img class="writing-card-thumb" src="{{ post.image }}" alt=""
-								loading="lazy" decoding="async">
-							{% endif %}
-							<span class="writing-card-body">
-								<span class="writing-card-title">{{ post.title }}</span>
-								<span class="writing-card-excerpt">{{ post.excerpt | strip_html | truncatewords: 18 }}</span>
-								<span class="writing-card-meta">{{ post.date | date: "%-d %b %Y" }}{% if post.tags[0] %} · {{ post.tags[0] }}{% endif %} · {% include reading-time.html post=post %}</span>
+						<a class="writing-list-item{% if post.image %} has-thumb{% endif %}" role="listitem" href="{{ post.url | relative_url }}">
+							<span class="writing-list-date">{{ post.date | date: "%-d %b %Y" }}</span>
+							<span class="writing-list-main">
+								<span class="writing-list-title">{{ post.title }}</span>
+								<span class="writing-list-excerpt">{{ post.excerpt | strip_html | truncatewords: 18 }}</span>
+								<span class="writing-list-meta">{% if post.tags[0] %}{{ post.tags[0] }} · {% endif %}{% include reading-time.html post=post %}</span>
 							</span>
+							{% if post.image %}
+							<span class="writing-list-thumb"><img src="{{ post.image }}" alt="" loading="lazy" decoding="async"></span>
+							{% endif %}
 						</a>
 						{% endfor %}
 					</div>

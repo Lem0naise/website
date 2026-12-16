@@ -2491,6 +2491,10 @@ html.dark-mode .site-pill-link.is-active:focus-visible {
 	display: none;
 }
 
+.site-pill-label-short {
+	display: none;
+}
+
 .site-pill-sep {
 	width: 1px;
 	height: 16px;
@@ -2571,26 +2575,38 @@ html.dark-mode .site-theme-btn:focus-visible {
 
 	.site-home-link {
 		display: inline-flex;
+		width: 30px;
+		height: 30px;
+	}
+
+	.site-pill-label-long {
+		display: none;
+	}
+
+	.site-pill-label-short {
+		display: inline;
+	}
+
+	.site-github-link {
+		display: none;
 	}
 
 	.site-pill-link {
-		font-size: clamp(10.5px, 2.8vw, 12.5px);
-		padding: 6px 4px;
+		font-size: clamp(12px, 3.2vw, 13.5px);
+		padding: 6px 7px;
 	}
 
 	.site-pill-sep {
-		margin: 0 1px;
+		margin: 0 2px;
 	}
 
-	.site-icon-link,
 	.site-theme-btn {
-		width: 24px;
-		height: 24px;
+		width: 30px;
+		height: 30px;
 	}
 
-	.site-icon-link svg,
 	.site-theme-btn svg {
-		width: 13px;
-		height: 13px;
+		width: 15px;
+		height: 15px;
 	}
 }
