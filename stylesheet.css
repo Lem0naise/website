@@ -714,8 +714,8 @@ main {
 .portfolio-intro {
 	margin: 0;
 	font-family: var(--font-body);
-	font-size: 18px;
-	line-height: 1.6;
+	font-size: 13px;
+	line-height: 1.5;
 	color: var(--text-light);
 }
 
@@ -1450,50 +1450,89 @@ html.dark-mode .project-more-link {
 }
 
 .playground-strip {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 14px;
-	margin-top: 48px;
-	padding: 28px 20px;
+	max-width: 920px;
+	margin: 48px auto 0;
+	padding: 28px 8px 0;
 	border-top: 1px solid var(--border);
 }
 
+.playground-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 14px;
+}
+
 .playground-label {
-	font-size: 14px;
+	font-size: 13px;
 	font-weight: 600;
 	color: var(--text-light);
 	text-transform: uppercase;
 	letter-spacing: 0.12em;
 }
 
+.playground-more {
+	font-family: var(--font-main), monospace;
+	font-size: 13px;
+	color: var(--accent-light);
+	text-decoration: none;
+	white-space: nowrap;
+	border-bottom: 1px solid transparent;
+	transition: border-color 0.2s ease;
+}
+
+.playground-more:hover {
+	border-bottom-color: currentColor;
+}
+
 .playground-links {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 8px 4px;
-	max-width: 720px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
 }
 
 .playground-links a {
-	font-size: 14px;
-	color: var(--text-light);
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--card-bg);
 	text-decoration: none;
-	padding: 6px 12px;
-	border-radius: 8px;
-	transition: color 0.2s, background 0.2s;
+	color: var(--text);
+	transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .playground-links a:hover {
-	color: var(--accent-light);
+	border-color: var(--accent-light);
 	background: var(--accent-soft);
 }
 
-.playground-links a:not(:last-child)::after {
-	content: '·';
-	margin-left: 12px;
-	color: var(--border);
-	pointer-events: none;
+.playground-tool-name {
+	font-family: var(--font-main), monospace;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text);
+}
+
+.playground-tool-desc {
+	font-family: var(--font-body);
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+	.playground-strip {
+		margin-top: 32px;
+		padding: 22px 8px 0;
+	}
+
+	.playground-links {
+		grid-template-columns: 1fr;
+	}
 }
 
 /* Extra Links Section (legacy) */
@@ -2259,4 +2298,75 @@ sup[id^="fnref"] a:hover {
 
 .stream-content li {
     margin-bottom: 8px;
+}
+/* Portfolio contact section fixes */
+body.portfolio-page #contact-info {
+	content-visibility: visible;
+	contain-intrinsic-size: auto;
+	padding: 44px 24px 52px;
+}
+
+body.portfolio-page .contact-content {
+	max-width: 960px;
+}
+
+body.portfolio-page .contact-content h2 {
+	font-size: 26px;
+	margin-bottom: 24px;
+}
+
+body.portfolio-page .contact-methods {
+	gap: 14px;
+}
+
+body.portfolio-page .contact-method {
+	border-radius: 10px;
+	padding: 11px 18px;
+	box-shadow: none;
+}
+
+body.portfolio-page .contact-method:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px var(--card-shadow);
+}
+
+body.portfolio-page .contact-method .project-icon {
+	animation: none;
+	fill: var(--accent);
+	transition: fill 0.2s ease;
+}
+
+body.portfolio-page .contact-method:hover .project-icon {
+	fill: white;
+}
+
+html.dark-mode body.portfolio-page #contact-info {
+	--accent-soft: #31292d;
+	--border: rgba(252, 250, 243, 0.12);
+}
+
+html.dark-mode body.portfolio-page .contact-method {
+	background: #352d31;
+	border-color: rgba(252, 250, 243, 0.12);
+}
+
+html.dark-mode body.portfolio-page .contact-method .project-icon {
+	fill: var(--accent-light);
+}
+
+html.dark-mode body.portfolio-page .contact-method:hover .project-icon {
+	fill: white;
+}
+
+@media (max-width: 768px) {
+	body.portfolio-page .contact-methods {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	body.portfolio-page .contact-method {
+		justify-content: center;
+		padding: 11px 12px;
+	}
 }

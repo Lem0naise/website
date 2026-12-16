@@ -8,7 +8,7 @@
 	<meta charset="UTF-8">
 	<link rel="preload" href="/fonts/syne-mono-v15-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 	<title>Portfolio - Indigo Nolan | Web Apps, Games & Tools</title>
-	<link rel="stylesheet" href="/stylesheet.css?version=0.23">
+	<link rel="stylesheet" href="/stylesheet.css?version=0.24">
 	<link rel="icon" type="image/x-icon" href="../favicon.ico">
 	<link rel="canonical" href="https://indigo.spot/portfolio/">
 	<meta name="description"
@@ -80,7 +80,7 @@
 		</script>
 </head>
 
-<body class="has-sidebar">
+<body class="has-sidebar portfolio-page">
 	<a class="skip-link" href="#cont">Skip to content</a>
 	<header id="header">
 		<div class="header-content">
@@ -156,7 +156,7 @@
 			<div class="section-content">
 				<header class="portfolio-header">
 					<h1>Projects</h1>
-					<p class="portfolio-intro">CS @ Southampton, prev. Software Engineering Intern @ Netcraft. View my <a href="/cv" class="project-more-link">CV</a> or <a href="https://github.com/Lem0naise" target="_blank" rel="noopener" class="project-more-link">GitHub</a>.</p>
+					<p class="portfolio-intro">CS @ Southampton, prev. Software Engineering Intern @ Netcraft, joining as a SWE in 2027. View my <a href="/cv" class="project-more-link">CV</a> or <a href="https://github.com/Lem0naise" target="_blank" rel="noopener" class="project-more-link">GitHub</a>.</p>
 				</header>
 
 				<div class="projects-list">
@@ -289,20 +289,22 @@
 					</article>
 				</div>
 
-				<!-- Playground: tools + also, collapsed -->
-				<div class="playground-strip">
-					<span class="playground-label">More tools and fun</span>
+				<!-- Small tools & toys -->
+				<div class="playground-strip" id="tools">
+					<div class="playground-head">
+						<span class="playground-label">More tools and fun</span>
+						<a class="playground-more" href="https://github.com/Lem0naise" target="_blank" rel="noopener">More on GitHub &rarr;</a>
+					</div>
 					<div class="playground-links">
-						<a href="../choose">Decision Maker</a>
-						<a href="../dinopong">Dinopong</a>
-						<a href="../wordle">Unlimited Wordle</a>
-						<a href="../reaction">Reaction Test</a>
-						<a href="../palette">Colour Palette</a>
-						<a href="../planyourday">Plan your day</a>
-						<a href="../convert">ffmpeg / imagemagick</a>
-						<a href="../tempo">Tap for tempo</a>
-						<a href="https://daylio.indigo.spot/" target="_blank" rel="noopener">Daylio</a>
-						<a href="https://github.com/Lem0naise" target="_blank" rel="noopener">More on GitHub →</a>
+						<a href="../convert"><span class="playground-tool-name">ffmpeg / imagemagick</span><span class="playground-tool-desc">In-browser media &amp; image conversion</span></a>
+						<a href="../planyourday"><span class="playground-tool-name">Plan your day</span><span class="playground-tool-desc">Lightweight daily time-blocking pad</span></a>
+						<a href="../palette"><span class="playground-tool-name">Colour Palette</span><span class="playground-tool-desc">Quick swatches &amp; contrast picker</span></a>
+						<a href="../tempo"><span class="playground-tool-name">Tap for tempo</span><span class="playground-tool-desc">Instant BPM tapper for tracks</span></a>
+						<a href="../choose"><span class="playground-tool-name">Decision Maker</span><span class="playground-tool-desc">Tie-breaker wheel for small choices</span></a>
+						<a href="../wordle"><span class="playground-tool-name">Unlimited Wordle</span><span class="playground-tool-desc">No-wait daily word puzzle clone</span></a>
+						<a href="../reaction"><span class="playground-tool-name">Reaction Test</span><span class="playground-tool-desc">Millisecond visual reflex benchmark</span></a>
+						<a href="../dinopong"><span class="playground-tool-name">Dinopong</span><span class="playground-tool-desc">Tiny arcade dino pong mini-game</span></a>
+						<a href="https://daylio.indigo.spot/" target="_blank" rel="noopener"><span class="playground-tool-name">Daylio</span><span class="playground-tool-desc">Mood &amp; journal entry visualiser</span></a>
 					</div>
 				</div>
 			</div>
