@@ -10,7 +10,10 @@ manual_related:
     - /blog/cashcat-on-android-and-ios-mobile-capacitor
     - /blog/monetising-cashcat-lemonsqueezy-supabase
 image: "https://smartdev.com/wp-content/uploads/2024/05/Anh-1.png"
+excerpt: "Open Banking is a wonderful concept, so why is it collapsing? I ran into the brick wall that is the current state of Open Banking."
 ---
+
+![Open Banking illustration](https://smartdev.com/wp-content/uploads/2024/05/Anh-1.png)
 
 Open Banking is a wonderful concept. A more transparent society, boosting competition, allowing immense analytical power of financial data, and only with user's consent and desire! So why is it collapsing? 
 

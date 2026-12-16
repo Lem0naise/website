@@ -8,7 +8,10 @@ image: "https://feweek.co.uk/wp-content/uploads/2024/12/Pete-Middleton-social-me
 manual_related: 
     - /blog/online-safety-act
 tags: essay
+excerpt: "When I wrote about the Online Safety Act last summer, I warned that forcing people to hand over their passports to access online content would lead to worse things."
 ---
+
+![Pete Middleton on the social media ban](https://feweek.co.uk/wp-content/uploads/2024/12/Pete-Middleton-social-media-ban.jpg)
 
 When I wrote about the [Online Safety Act](/blog/online-safety-act) last summer, I warned that forcing people to hand over their passports to access online content would lead to worse things sooner than later. I argued that the vague definitions of 'harmful' content and the reliance on third-party age verification companies would fundamentally break the internet as we know it in the UK.
 

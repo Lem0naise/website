@@ -7,15 +7,16 @@ permalink: /blog/rocky-horror
 tags: 
     - review
 image: "https://m.media-amazon.com/images/M/MV5BMTY4MzA1MzM2OV5BMl5BanBnXkFtZTgwMzE1NTU5MTE@._V1_.jpg"
+excerpt: "On a cool June evening in 1973 at the Royal Court Theatre's tiny Upstairs space in London, you could have watched the very first performance of The Rocky Horror Show."
 ---
-
-On a cool June evening in 1973 at the Royal Court Theatre's tiny Upstairs space in London, you could have watched the very first performance of Richard O'Brien's *They Came From Denton High*, which later became *The Rocky Horror Show*. It was conceived as an affectionate homage to B-movie horror and sci-fi and planned to run for just three weeks. O'Brien, a jobbing musical actor known for *Hair* and *Jesus Christ Superstar* and who was awaiting his big break, had recently shaved his head in an act of defiance at the traditional casting culture in theatre at the time. 
-
-When casting began for the show, Tim Curry, a friend of O'Brien's from their roles in *Hair*, walked into the audition and sang *Tutti Frutti* in a thick German accent, selling director Jim Sharman on the spot.
 
 ![Tim Curry as Frank-N-Furter](https://m.media-amazon.com/images/M/MV5BMTY4MzA1MzM2OV5BMl5BanBnXkFtZTgwMzE1NTU5MTE@._V1_.jpg)
 Tim Curry as Frank-N-Furter
 {: .caption}
+
+On a cool June evening in 1973 at the Royal Court Theatre's tiny Upstairs space in London, you could have watched the very first performance of Richard O'Brien's *They Came From Denton High*, which later became *The Rocky Horror Show*. It was conceived as an affectionate homage to B-movie horror and sci-fi and planned to run for just three weeks. O'Brien, a jobbing musical actor known for *Hair* and *Jesus Christ Superstar* and who was awaiting his big break, had recently shaved his head in an act of defiance at the traditional casting culture in theatre at the time. 
+
+When casting began for the show, Tim Curry, a friend of O'Brien's from their roles in *Hair*, walked into the audition and sang *Tutti Frutti* in a thick German accent, selling director Jim Sharman on the spot.
 
 After the stage show had achieved more success than initially thought and a feature film was in the works, English rock legend Mick Jagger was in contention for the part of Frank-N-Furter. Director Jim Sharman almost buried the whole production over his insistence on keeping Curry - and the studio executives offered him a $10 million budget if he cast Jagger and other rock stars, but he refused and the budget was shrunk to $1.5 million. This proved to be an excellent decision, giving us Curry's immaculate performance and the show its delightfully cheap charm. Sharman did, however, give us the appearance of Meat Loaf, who, long before his *Bat out of Hell* fame, was a musical aficionado and was delighted to succeed in his audition to play Eddie. 
 

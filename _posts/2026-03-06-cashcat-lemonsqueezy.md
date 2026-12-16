@@ -10,7 +10,10 @@ tags:
 manual_related: 
     - /blog/cashcat-on-android-and-ios-mobile-capacitor
     - /cashcat-open-banking
+excerpt: "Building a personal finance app is inherently ironic: you spend thousands of hours helping people save money, then have to ask them to hand some over."
 ---
+
+![Lemon Squeezy](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4uYx_DoWErNerik7UHbGir0AGcLdaDIA94aYwXJvPZw&s=10)
 
 Building a personal finance app is inherently ironic. You are spending thousands of hours constructing a tool designed to help people save money, and then - eventually - you have to ask those same people to hand some of that saved money over to you. But server costs don't pay themselves!
 

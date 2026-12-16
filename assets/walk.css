@@ -3,16 +3,31 @@
    ═══════════════════════════════════════════════════ */
 
 /* No fixed header here, so the hero can start at the very top of the page. */
+body.walk-page {
+	--cover-card-bg: rgba(233, 214, 226, 0.78);
+	--cover-card-border: rgba(139, 90, 131, 0.24);
+}
+
+html.dark-mode body.walk-page {
+	--cover-card-bg: rgba(45, 45, 45, 0.78);
+	--cover-card-border: rgba(255, 255, 255, 0.14);
+}
+
 body.walk-page main {
 	padding-top: 0;
+	position: relative;
+}
+
+.walk-cover {
+	position: relative;
 }
 
 /* ── Hero / arrive ── */
 
 .walk-hero {
 	position: relative;
-	min-height: 100vh;
-	min-height: 100dvh;
+	min-height: 65vh;
+	min-height: 65dvh;
 	display: flex;
 	align-items: flex-end;
 	justify-content: flex-start;
@@ -30,7 +45,7 @@ body.walk-page main {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	object-position: center 40%;
+	object-position: 42% 42%;
 	display: block;
 	transform: scale(1.02);
 }
@@ -40,8 +55,8 @@ body.walk-page main {
 	inset: 0;
 	z-index: 1;
 	background:
-		linear-gradient(180deg, rgba(28, 22, 26, 0.35) 0%, rgba(28, 22, 26, 0.15) 30%, rgba(28, 22, 26, 0.55) 65%, rgba(28, 22, 26, 0.58) 84%, var(--background) 100%),
-		linear-gradient(90deg, rgba(28, 22, 26, 0.5) 0%, rgba(28, 22, 26, 0.1) 50%, transparent 100%);
+		linear-gradient(180deg, rgba(28, 22, 26, 0.08) 0%, rgba(28, 22, 26, 0) 30%, rgba(28, 22, 26, 0.12) 65%, rgba(28, 22, 26, 0.18) 84%, var(--background) 100%),
+		linear-gradient(90deg, rgba(28, 22, 26, 0.42) 0%, rgba(28, 22, 26, 0.18) 35%, rgba(28, 22, 26, 0.03) 60%, transparent 80%);
 	pointer-events: none;
 }
 
@@ -49,7 +64,7 @@ body.walk-page main {
 	position: relative;
 	z-index: 2;
 	width: min(720px, 92vw);
-	padding: 0 24px 16vh;
+	padding: 0 24px 6vh;
 	animation: walk-hero-in 0.9s ease both;
 }
 
@@ -60,7 +75,8 @@ body.walk-page main {
 	font-weight: 600;
 	letter-spacing: 0.28em;
 	text-transform: uppercase;
-	color: rgba(247, 243, 236, 0.78);
+	color: rgba(247, 243, 236, 0.86);
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
 }
 
 .walk-hero h1 {
@@ -70,7 +86,7 @@ body.walk-page main {
 	line-height: 1.02;
 	letter-spacing: -0.02em;
 	color: #f7f3ec;
-	text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .walk-headline {
@@ -186,18 +202,17 @@ body.walk-page main {
 	font-size: 22px;
 	font-weight: 600;
 	color: rgba(247, 243, 236, 0.97);
-	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-	text-decoration: underline;
-	text-decoration-color: transparent;
-	text-underline-offset: 5px;
-	text-decoration-thickness: 1.5px;
-	transition: text-decoration-color 0.2s ease, color 0.2s ease;
+	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.6);
+	text-decoration: none;
+	padding-bottom: 2px;
+	border-bottom: 1px solid transparent;
+	transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .hero-nav-words .hero-nav-card:hover .hero-nav-label,
 .hero-nav-words .hero-nav-card:focus-visible .hero-nav-label {
 	color: #f7f3ec;
-	text-decoration-color: currentColor;
+	border-bottom-color: #f7f3ec;
 }
 
 .hero-nav-words .hero-nav-primary {
@@ -283,19 +298,35 @@ body.walk-page main {
 	max-width: none;
 }
 
+#about {
+	padding-top: 32px;
+}
+
 .walk-about .about-intro {
-	/* Override the generic .about-item's viewport-relative max-width (50vw),
-	   which made this card narrower than the rest of the section on wide
-	   screens. Let it fill the section width like every other element here,
-	   and keep the text itself readable via the max-width on the list below. */
+	/* Let the intro fill the section width like every other element here,
+	   strip the outer card so there is only one box (the highlighted text),
+	   and keep the text readable via the max-width on the list below. */
 	max-width: none;
 	width: 100%;
 	margin-bottom: 28px;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.walk-about .about-intro:hover {
+	border-color: transparent;
 }
 
 .walk-about .about-intro ul {
 	max-width: 62ch;
 	margin: 0 auto;
+}
+
+.walk-about .about-intro ul li {
+	padding: 12px 16px;
 }
 
 /* ── Project cards, sitting under the about card ── */
@@ -465,7 +496,14 @@ body.walk-page main {
 	color: var(--text-light);
 }
 
-/* Theme toggle, sat beside the "About me" heading */
+/* Theme toggle, floated inline at the top-right of the intro text so text wraps around it */
+.about-intro .theme-toggle-inline {
+	position: relative;
+	z-index: 2;
+	float: right;
+	margin: 0 -4px 4px 12px;
+}
+
 .about-heading-row {
 	display: flex;
 	align-items: center;
@@ -516,6 +554,65 @@ body.walk-page main {
 	outline-color: #f7f3ec;
 }
 
+/* ── Desktop hero experiment: full-height image, name top-left, about bottom-right ── */
+
+@media (min-width: 861px) {
+	.walk-hero {
+		min-height: 100vh;
+		min-height: 100dvh;
+		align-items: flex-start;
+	}
+
+	.walk-hero-inner {
+		padding: 56px 24px 0;
+	}
+
+	#about {
+		position: absolute;
+		inset: 0;
+		height: 100vh;
+		height: 100dvh;
+		display: flex;
+		align-items: flex-end;
+		justify-content: flex-end;
+		padding: 0;
+		pointer-events: none;
+		z-index: 3;
+	}
+
+	#about .walk-section-inner {
+		display: flex;
+		justify-content: flex-end;
+		width: 100%;
+		max-width: none;
+		padding: 0 40px 44px;
+	}
+
+	#about .about-intro {
+		width: min(560px, 46vw);
+		margin: 0;
+		pointer-events: auto;
+	}
+
+	#about .about-intro ul {
+		max-width: none;
+	}
+
+	#about .about-intro ul li {
+		border-radius: 14px;
+		background: var(--cover-card-bg);
+		backdrop-filter: blur(12px) saturate(1.15);
+		-webkit-backdrop-filter: blur(12px) saturate(1.15);
+		border: 1px solid var(--cover-card-border);
+		box-shadow: 0 14px 36px rgba(24, 18, 22, 0.18);
+		color: var(--text);
+	}
+
+	html.dark-mode #about .about-intro ul li {
+		box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+	}
+}
+
 /* ── Mobile ── */
 
 @media (max-width: 860px) {
@@ -544,19 +641,23 @@ body.walk-page main {
 
 @media (max-width: 768px) {
 	.walk-hero {
-		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 65vh;
+		min-height: 65dvh;
 		align-items: flex-end;
 	}
 
 	.walk-hero-inner {
-		padding: 0 20px 14vh;
+		padding: 0 20px 5vh;
 		width: min(100%, 92vw);
 	}
 
 
 	.walk-section {
 		padding: 56px 16px;
+	}
+
+	#about {
+		padding-top: 20px;
 	}
 
 	.about-projects-grid {
