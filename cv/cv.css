@@ -153,7 +153,7 @@ body.cv-page .cv-dossier-grid {
 
 body.cv-page .cv-rail {
 	position: sticky;
-	top: 90px;
+	top: 24px;
 	display: flex;
 	flex-direction: column;
 	gap: 16px;

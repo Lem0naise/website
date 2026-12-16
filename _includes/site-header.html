@@ -1,6 +1,9 @@
 <header class="site-topbar">
   <a class="site-brand" href="{{ '/' | relative_url }}">Indigo Nolan</a>
   <nav class="site-pill-nav" aria-label="Primary">
+    <a class="site-icon-link site-home-link" href="{{ '/' | relative_url }}" aria-label="Home">
+      <svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#icon-home"/></svg>
+    </a>
     <a class="site-pill-link{% if include.active == 'portfolio' %} is-active{% endif %}" href="{{ '/portfolio/' | relative_url }}"{% if include.active == 'portfolio' %} aria-current="page"{% endif %}>Projects</a>
     <a class="site-pill-link{% if include.active == 'blog' %} is-active{% endif %}" href="{{ '/blog/' | relative_url }}"{% if include.active == 'blog' %} aria-current="page"{% endif %}>Blog</a>
     <a class="site-pill-link{% if include.active == 'cv' %} is-active{% endif %}" href="{{ '/cv/' | relative_url }}"{% if include.active == 'cv' %} aria-current="page"{% endif %}>Experience</a>
