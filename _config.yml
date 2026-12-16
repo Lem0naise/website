@@ -2,7 +2,8 @@
 title: Indigo's Blog
 email: contact@indigonolan.com
 description: >-
-  A blog by Indigo Nolan
+  Personal site, research notes and blog of Indigo Nolan — Computer Science student at Southampton researching explainable robot swarms.
+image: "/assets/imgs/og-home.jpg"
 baseurl: ""
 url: "https://indigo.spot"
 

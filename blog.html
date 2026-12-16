@@ -34,9 +34,10 @@ observations."
     {% for post in visible %}
     <a href="{{ post.url | relative_url }}" class="blog-list-item{% if post.image %} has-thumb{% endif %}" data-tags="{{ post.tags | join: ',' }}">
         <span class="blog-list-date">{{ post.date | date: "%-d %b %Y" }}</span>
+        {% assign clean_excerpt = post.excerpt | strip_html | normalize_whitespace | truncatewords: 18 %}
         <div class="blog-list-main">
             <h3>{{ post.title }}</h3>
-            <p class="np-excerpt">{{ post.excerpt | strip_html | truncatewords: 18 }}</p>
+            {% if clean_excerpt != "" %}<p class="np-excerpt">{{ clean_excerpt }}</p>{% endif %}
             <span class="np-meta">{% if post.tags[0] %}{{ post.tags[0] }} · {% endif %}{% include reading-time.html post=post %}</span>
         </div>
         {% if post.image %}
