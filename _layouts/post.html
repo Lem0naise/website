@@ -8,7 +8,7 @@
 	<link rel="preconnect" href="https://indigo-worker.soft-resonance-63c0.workers.dev">
 	<link rel="preload" href="{{ '/fonts/syne-mono-v15-latin-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 	<title>{{page.title}} - Indigo Nolan</title>
-	<link rel="stylesheet" href="{{ '/stylesheet.css' | relative_url }}?version=0.38">
+	<link rel="stylesheet" href="{{ '/stylesheet.css' | relative_url }}?version=0.39">
 	<script src="{{ '/js/dark-init.js' | relative_url }}"></script>
 	<link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.24">
 	<link rel="icon" type="image/x-icon" href="../../favicon.ico">
@@ -113,6 +113,8 @@
 				<button type="button" id="post-kudos-inner" class="post-footer-link post-kudos-inner" aria-label="Like this post"></button>
 				<button id="post-share-btn" class="post-footer-link" type="button" title="Copy link">Share</button>
 				<button id="post-contact-btn" class="post-footer-link" type="button" title="Copy email address">Contact</button>
+				<button type="button" onclick="goToRandomPost()" class="post-footer-link random-btn">Random post</button>
+				<a href="{{ '/blog' | relative_url }}" class="post-footer-link">Back to blog</a>
 			</div>
 
 			{% assign maxRelated = 3 %}
@@ -183,10 +185,6 @@
 				</form>
 			</section>
 
-			<nav class="post-navigation" aria-label="Post navigation">
-				<button type="button" onclick="goToRandomPost()" class="nav-link random-btn">Random post</button>
-				<a href="{{ '/' | relative_url}}" class="nav-link">Home</a>
-			</nav>
 		</article>
 
 		<!-- Add random post functionality -->
@@ -261,14 +259,14 @@
 		var shareBtn = document.getElementById('post-share-btn');
 		if (shareBtn) {
 			shareBtn.addEventListener('click', function () {
-				copyWithFeedback(shareBtn, window.location.href, { copied: 'Copied!', original: 'Share' });
+				copyWithFeedback(shareBtn, window.location.href, { copied: 'Copied!', original: 'Share' }).catch(function () {});
 			});
 		}
 
 		var contactBtn = document.getElementById('post-contact-btn');
 		if (contactBtn) {
 			contactBtn.addEventListener('click', function () {
-				copyWithFeedback(contactBtn, 'blog@indigonolan.com', { copied: 'Copied!', original: 'Contact' });
+				copyWithFeedback(contactBtn, 'blog@indigonolan.com', { copied: 'Copied!', original: 'Contact' }).catch(function () {});
 			});
 		}
 	});
