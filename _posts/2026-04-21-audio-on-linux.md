@@ -5,7 +5,7 @@ date: 2026-04-21 08:00:00 +0000
 author: Indigo Nolan
 permalink: /blog/audio-on-linux
 tags: 
-    - coding
+    - computer-science
 image: "https://miro.medium.com/v2/1*F4s5_JaQTeLDSE9JzTjujg.png"
 ---
 

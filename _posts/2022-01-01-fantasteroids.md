@@ -7,6 +7,7 @@ permalink: /fantasteroids
 tags: 
     - coding
 image: "https://shared.steamstatic.com/store_item_assets/steam/apps/1790870/header.jpg?t=1663613994"
+excerpt: "How I built my first game in Godot, drew pixel art, and finally finished a project."
 ---
 [Here's a link to the game!](https://store.steampowered.com/app/1790870/Fantasteroids/)
 

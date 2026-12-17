@@ -5,6 +5,7 @@ date: 2025-08-12 14:15:00 +0100
 author: Indigo Nolan
 permalink: /writing/when-its-cold-id-like-to-die
 tags: short-story
+excerpt: "Content note: suicide. A Moby-inspired short story."
 ---
 
 > Warning: sensitive themes

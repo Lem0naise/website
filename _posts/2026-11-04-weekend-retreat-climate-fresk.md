@@ -5,8 +5,8 @@ date: 2026-11-04 09:15:00 +0000
 author: Indigo Nolan
 permalink: /blog/freskers-climate-silliness
 tags: 
-    - essay
     - travel
+    - essay
 image: "../../photos/thumbs/newforestwoods.jpg"
 ---
 

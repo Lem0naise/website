@@ -10,6 +10,7 @@ manual_related:
     - /blog/rating-systems-head-and-heart-and-favourites-me
     - /headandheart
 image: "/assets/imgs/excel.png"
+excerpt: "Why I built favourites.me to track books, films, and games in one place."
 ---
 *This is Part 1 of a 3-part post: [Part 2](blog/rating-systems-head-and-heart-and-favourites-me) - [Part 3](headandheart).*
 

@@ -5,7 +5,7 @@ date: 2026-10-20 09:00:00 +0100
 author: Indigo Nolan
 permalink: /blog/first-cyber-attack
 image: https://parisianfields.com/wp-content/uploads/2017/10/scan_20171017.jpg
-tags: essay
+tags: computer-science
 excerpt: "How the Blanc brothers used a backspace signal in Chappe's optical telegraph to front-run the Paris stock market, and got away with it."
 ---
 

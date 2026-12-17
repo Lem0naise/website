@@ -5,6 +5,7 @@ date: 2024-05-23 14:15:00 +0100
 author: Indigo Nolan
 permalink: /writing/solstice-and-sulphur
 tags: short-story
+excerpt: "A three-part short story."
 ---
 
 ## Prologue

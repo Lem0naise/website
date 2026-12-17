@@ -10,6 +10,7 @@ redirect_from:
 tags: 
     - essay
 image: "/assets/imgs/fptpelec1.svg"
+excerpt: "How better voting systems could improve democracy, and flaws with FPTP."
 ---
 
 You've just downloaded a brand-new app. It asks for your preferences, you tap through setup, and you're in. Nothing is like what you wanted. The icons are bright blue, and all the text is in Mandarin. That's because the app ignored *your* preferences and ships whatever is most popular worldwide - blue, and Mandarin - so that's what everybody gets.
