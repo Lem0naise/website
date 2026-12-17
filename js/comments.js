@@ -17,12 +17,14 @@
         }).format(date);
     }
 
-    function renderComments(listEl, comments) {
+    function renderComments(listEl, comments, existingEl, countEl) {
         listEl.textContent = '';
         if (!comments || comments.length === 0) {
-            listEl.hidden = true;
+            if (existingEl) existingEl.hidden = true;
             return;
         }
+        if (countEl) countEl.textContent = String(comments.length);
+        if (existingEl) existingEl.hidden = false;
         var ordered = comments.slice().sort(function (a, b) {
             return (Number(b.id) || 0) - (Number(a.id) || 0);
         });
@@ -58,10 +60,9 @@
             item.appendChild(body);
             listEl.appendChild(item);
         });
-        listEl.hidden = false;
     }
 
-    function loadComments(section, listEl) {
+    function loadComments(section, listEl, existingEl, countEl) {
         var path = section.getAttribute('data-path') || window.location.pathname;
         fetch(COMMENTS_API + '?path=' + encodeURIComponent(path))
             .then(function (resp) {
@@ -69,7 +70,7 @@
                 return resp.json();
             })
             .then(function (data) {
-                renderComments(listEl, data.comments || []);
+                renderComments(listEl, data.comments || [], existingEl, countEl);
             })
             .catch(function () {
                 // Keep the form usable even if loading comments fails
@@ -79,25 +80,41 @@
     document.addEventListener('DOMContentLoaded', function () {
         var section = document.getElementById('post-comments');
         var listEl = document.getElementById('post-comments-list');
+        var existingEl = document.getElementById('post-comments-existing');
+        var countEl = document.getElementById('post-comments-count');
         var form = document.getElementById('post-comments-form');
+        var formDetails = section ? section.querySelector('details') : null;
         var authorInput = document.getElementById('comment-author');
         var bodyInput = document.getElementById('comment-body');
         var hpInput = document.getElementById('comment-website');
         var submitBtn = document.getElementById('post-comments-submit');
         var statusEl = document.getElementById('post-comments-status');
+        var loaded = false;
 
         if (!section || !listEl || !form) return;
+
+        function ensureCommentsLoaded() {
+            if (loaded) return;
+            loaded = true;
+            loadComments(section, listEl, existingEl, countEl);
+        }
+
+        if (formDetails) {
+            formDetails.addEventListener('toggle', function () {
+                if (formDetails.open) ensureCommentsLoaded();
+            });
+        }
 
         if ('IntersectionObserver' in window) {
             var observer = new IntersectionObserver(function (entries) {
                 if (entries.some(function (e) { return e.isIntersecting; })) {
                     observer.disconnect();
-                    loadComments(section, listEl);
+                    ensureCommentsLoaded();
                 }
             }, { rootMargin: '300px 0px' });
             observer.observe(section);
         } else {
-            loadComments(section, listEl);
+            ensureCommentsLoaded();
         }
 
         form.addEventListener('submit', function (event) {

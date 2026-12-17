@@ -966,21 +966,6 @@ body.portfolio-page .content-section {
 	}
 }
 
-/* Random Post Button */
-.random-btn {
-	background: linear-gradient(135deg, var(--accent), var(--accent-light));
-	color: white;
-	border: none;
-	font-family: inherit;
-	cursor: pointer;
-	transition: all 0.3s;
-}
-
-.random-btn:hover {
-	transform: scale(1.05) rotate(2deg);
-	box-shadow: 0 8px 20px rgba(139, 90, 131, 0.4);
-}
-
 /* Clap Counter */
 
 .kudos-count {

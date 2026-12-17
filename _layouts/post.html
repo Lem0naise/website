@@ -10,7 +10,7 @@
 	<title>{{page.title}} - Indigo Nolan</title>
 	<link rel="stylesheet" href="{{ '/stylesheet.css' | relative_url }}?version=0.39">
 	<script src="{{ '/js/dark-init.js' | relative_url }}"></script>
-	<link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.24">
+	<link rel="stylesheet" href="{{ '/blog/blog.css' | relative_url }}?version=0.27">
 	<link rel="icon" type="image/x-icon" href="../../favicon.ico">
 
 	<meta name="description" content="{{page.description | default: page.excerpt | strip_html | normalize_whitespace | escape | truncate: 150}}" />
@@ -110,11 +110,15 @@
 			{% endif %}
 
 			<div class="post-footer-actions" role="group" aria-label="Post actions">
-				<button type="button" id="post-kudos-inner" class="post-footer-link post-kudos-inner" aria-label="Like this post"></button>
-				<button id="post-share-btn" class="post-footer-link" type="button" title="Copy link">Share</button>
-				<button id="post-contact-btn" class="post-footer-link" type="button" title="Copy email address">Contact</button>
-				<button type="button" onclick="goToRandomPost()" class="post-footer-link random-btn">Random post</button>
-				<a href="{{ '/blog' | relative_url }}" class="post-footer-link">Back to blog</a>
+				<div class="post-footer-main">
+					<button type="button" id="post-kudos-inner" class="post-footer-link post-kudos-inner" aria-label="Like this post"></button>
+					<button id="post-share-btn" class="post-footer-link" type="button" title="Copy link">Share</button>
+				</div>
+				<div class="post-footer-secondary">
+					<button id="post-contact-btn" class="post-footer-text" type="button" title="Copy email address">Contact</button>
+					<button type="button" onclick="goToRandomPost()" class="post-footer-text">Random post</button>
+					<a href="{{ '/blog' | relative_url }}" class="post-footer-text post-footer-back">Back to blog</a>
+				</div>
 			</div>
 
 			{% assign maxRelated = 3 %}
@@ -129,7 +133,6 @@
 					{% if valid_post and relatedCount < maxRelated %}
 					<article class="related-post">
 						<a class="related-post-title" href="{{ valid_post.url | relative_url }}">{{ valid_post.title }}</a>
-						<span class="related-post-meta">{{ valid_post.date | date: "%-d %b %Y" }}{% if valid_post.tags[0] %} · {{ valid_post.tags[0] }}{% endif %}</span>
 					</article>
 					{% assign relatedCount = relatedCount | plus: 1 %}
 					{% capture relatedUrl %} {{ valid_post.url }} {% endcapture %}
@@ -150,7 +153,6 @@
 					{% unless post.url == page.url or page.manual_related contains post.url or relatedUrls contains relatedUrl %}
 					<article class="related-post">
 						<a class="related-post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-						<span class="related-post-meta">{{ post.date | date: "%-d %b %Y" }}{% if post.tags[0] %} · {{ post.tags[0] }}{% endif %}</span>
 					</article>
 					{% assign relatedCount = relatedCount | plus: 1 %}
 					{% assign relatedUrls = relatedUrls | append: relatedUrl %}
@@ -162,27 +164,34 @@
 			</div>
 			{% endif %}
 
-			<section id="post-comments" class="post-comments" aria-labelledby="post-comments-heading" data-path="{{ page.url }}">
-				<h3 id="post-comments-heading">Comments</h3>
-				<div id="post-comments-list" class="post-comments-list" hidden></div>
-				<form id="post-comments-form" class="post-comments-form" novalidate>
-					<div class="post-comments-hp" aria-hidden="true">
-						<label for="comment-website">Website</label>
-						<input id="comment-website" name="website" type="text" tabindex="-1" autocomplete="off">
+			<section id="post-comments" class="post-comments" data-path="{{ page.url }}">
+				<div id="post-comments-existing" class="post-comments-existing" hidden>
+					<h3 id="post-comments-heading" class="post-comments-heading">Comments (<span id="post-comments-count">0</span>)</h3>
+					<div id="post-comments-list" class="post-comments-list"></div>
+				</div>
+				<details class="post-comments-details">
+					<summary class="post-comments-toggle">Leave a comment</summary>
+					<div class="post-comments-panel">
+						<form id="post-comments-form" class="post-comments-form" novalidate>
+							<div class="post-comments-hp" aria-hidden="true">
+								<label for="comment-website">Website</label>
+								<input id="comment-website" name="website" type="text" tabindex="-1" autocomplete="off">
+							</div>
+							<div class="post-comments-row">
+								<label class="sr-only" for="comment-author">Name</label>
+								<input id="comment-author" name="author" type="text" maxlength="40" placeholder="Your name" required>
+							</div>
+							<div class="post-comments-row">
+								<label class="sr-only" for="comment-body">Comment</label>
+								<textarea id="comment-body" name="body" rows="3" maxlength="1500" placeholder="Leave a comment…" required></textarea>
+							</div>
+							<div class="post-comments-actions">
+								<button type="submit" id="post-comments-submit" class="post-comments-submit">Post comment</button>
+								<span id="post-comments-status" class="post-comments-status" role="status" aria-live="polite"></span>
+							</div>
+						</form>
 					</div>
-					<div class="post-comments-row">
-						<label class="sr-only" for="comment-author">Name</label>
-						<input id="comment-author" name="author" type="text" maxlength="40" placeholder="Your name" required>
-					</div>
-					<div class="post-comments-row">
-						<label class="sr-only" for="comment-body">Comment</label>
-						<textarea id="comment-body" name="body" rows="3" maxlength="1500" placeholder="Leave a comment…" required></textarea>
-					</div>
-					<div class="post-comments-actions">
-						<button type="submit" id="post-comments-submit" class="post-comments-submit">Post comment</button>
-						<span id="post-comments-status" class="post-comments-status" role="status" aria-live="polite"></span>
-					</div>
-				</form>
+				</details>
 			</section>
 
 		</article>

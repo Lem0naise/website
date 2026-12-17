@@ -341,20 +341,20 @@ html.dark-mode .blog-list-thumb img {
     }
 
     .rss-btn {
-        padding: 3px 9px;
+        padding: 3px 8px;
         font-size: 11px;
         margin-left: 0;
     }
 
     .tag-strip {
-        gap: 5px;
+        gap: 3px;
         padding: 0;
         margin-bottom: 10px;
     }
 
     .tag-chip,
     .chip-link {
-        padding: 3px 9px;
+        padding: 3px 7px;
         font-size: 11px;
     }
 
@@ -513,6 +513,10 @@ html.dark-mode .blog-list-thumb img {
     max-width: 66ch;
 }
 
+.post-content p.caption {
+    max-width: 100%;
+}
+
 .post-content h2 {
     font-size: 34px;
     font-weight: 600;
@@ -632,7 +636,7 @@ html.dark-mode .blog-list-thumb img {
 
 .post-content img {
     max-width: 100%;
-    max-height: 55vh;
+    max-height: 45vh;
     height: auto;
     border-radius: 8px;
     margin: 10px auto;
@@ -994,21 +998,30 @@ html.dark-mode .blog-list-thumb img {
     text-decoration-color: var(--accent-light);
 }
 
-.related-post-meta {
-    font-family: var(--font-main), monospace;
-    font-size: 12px;
-    color: var(--text-light);
-    white-space: normal;
-}
-
 .post-footer-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px 18px;
     flex-wrap: wrap;
     max-width: 66ch;
     margin: 24px auto 0;
     font-family: var(--font-main), monospace;
+}
+
+.post-footer-main,
+.post-footer-secondary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.post-footer-main {
+    gap: 8px;
+}
+
+.post-footer-secondary {
+    gap: 14px;
 }
 
 .post-footer-actions .post-kudos-inner,
@@ -1047,6 +1060,30 @@ html.dark-mode .post-footer-actions .post-kudos-inner:focus-visible,
 html.dark-mode .post-footer-link:hover,
 html.dark-mode .post-footer-link:focus-visible {
     color: var(--accent-light);
+}
+
+.post-footer-text {
+    display: inline;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: color 0.2s ease;
+}
+
+.post-footer-text:hover,
+.post-footer-text:focus-visible {
+    color: var(--accent-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .post-footer-actions .post-kudos-inner .kudos-heart {
@@ -1139,12 +1176,24 @@ html.dark-mode .post-footer-actions .post-kudos-inner .kudos-heart {
     }
 
     .post-footer-actions {
+        gap: 10px 14px;
+    }
+
+    .post-footer-main {
         gap: 6px;
+    }
+
+    .post-footer-secondary {
+        gap: 12px;
     }
 
     .post-footer-actions .post-kudos-inner,
     .post-footer-link {
         padding: 6px 10px;
+        font-size: 11.5px;
+    }
+
+    .post-footer-text {
         font-size: 11.5px;
     }
 
@@ -1424,29 +1473,70 @@ html.dark-mode .stream-header h1 {
    ═══════════════════════════════════════════════════ */
 
 .post-comments {
-    margin: 28px auto 0;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
+    margin: 20px auto 36px;
     max-width: 66ch;
     font-size: 21px;
     scroll-margin-top: 80px;
 }
 
-.post-comments h3 {
-    margin: 0 0 12px;
+.post-comments-existing {
+    margin-bottom: 22px;
+}
+
+.post-comments-heading {
+    margin: 0 0 8px;
+    font-family: var(--font-main), monospace;
     font-size: 13px;
     font-weight: 400;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    font-family: var(--font-main), monospace;
     color: var(--text-light);
+}
+
+.post-comments-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-main), monospace;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--text-light);
+    transition: color 0.2s ease;
+}
+
+.post-comments-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.post-comments-toggle::before {
+    content: "+";
+    font-size: 14px;
+    line-height: 1;
+}
+
+.post-comments[open] .post-comments-toggle::before {
+    content: "−";
+}
+
+.post-comments-toggle:hover,
+.post-comments-toggle:focus-visible {
+    color: var(--accent-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.post-comments-panel {
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
 }
 
 .post-comments-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-bottom: 24px;
 }
 
 .post-comment {
