@@ -13,7 +13,7 @@ permalink: /
 	<link rel="preload" href="/fonts/syne-mono-v15-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="/assets/imgs/montenegro/horseback.webp" as="image">
 	<title>Indigo Nolan: CS Student &amp; Developer</title>
-	<link rel="stylesheet" href="stylesheet.css?version=0.40">
+	<link rel="stylesheet" href="stylesheet.css?version=0.41">
 	<link rel="stylesheet" href="assets/room.css?version=0.13">
 	<link rel="stylesheet" href="assets/walk.css?version=0.38">
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -241,8 +241,7 @@ permalink: /
    |  <span class="asc-w-sky asc-data">         </span>  |                           | Soton:   <span class="asc-temp asc-data">...           </span> |
    |     <span class="asc-accent asc-w-icon">☁</span>     |                           | Active:  <span class="asc-streak asc-data">...          </span>  |
    |   <span class="asc-w-lbl asc-data">...    </span>   |                           | Push:    <span class="asc-last asc-data">...         </span>   |
-   +-------------+                           | Likes:   <span class="asc-kudos asc-data">...       </span>     |
-                                             +-------------------------+
+   +-------------+                           +-------------------------+
 
          <span class="asc-act asc-data">loading...              </span>                   <span class="asc-s-bub asc-accent">                    </span>
       <span class="asc-time-display">--:-- AM</span>         <span class="asc-pose asc-p0" title="Click to change pose">                          </span>
@@ -258,8 +257,7 @@ permalink: /
 | <span class="asc-w-sky asc-data">         </span> | | Soton:   <span class="asc-temp asc-data">...           </span> |
 |    <span class="asc-accent asc-w-icon">☁</span>    | | Active:  <span class="asc-streak asc-data">...          </span>  |
 |  <span class="asc-w-lbl asc-data">...    </span>  | | Push:    <span class="asc-last asc-data">...         </span>   |
-+-----------+ | Likes:   <span class="asc-kudos asc-data">...       </span>     |
-              +-------------------------+
++-----------+ +-------------------------+
 
   <span class="asc-act asc-data">loading...              </span>
 <span class="asc-time-display">--:-- AM</span>           <span class="asc-pose asc-p0" title="Click to change pose">                    </span>
@@ -314,8 +312,8 @@ _________________________________________
 									The Sims (2), Driver San Francisco</span></li>
 							<li><b>Music:</b> <span data-fave="music">New Order, Ultravox, Edenheight, Eels, Los Campesinos!, Montreal, Tonka B,
 									Moby, Muse, Bright Eyes, Dire Straits</span></li>
-							<li>If you want an easy way to track your favourite things too, check out <a
-									href="https://headandheart.app">Head and Heart</a>!</li>
+							<li>I track my favourites on <a
+									href="https://headandheart.app">Head and Heart</a>, and write <a href="/reviews">reviews</a> for some.</li>
 						</ul>
 					</div>
 
@@ -326,7 +324,7 @@ _________________________________________
 							{% for til in sorted_tils limit:3 %}
 							<li><a href="{{ til.url | relative_url }}">{{ til.title }}</a></li>
 							{% endfor %}
-							<li><a href="./guides">All guides</a> &middot; <a href="./blog">All posts</a>{% if site.show_drafts %} &middot; <a href="./notebook">Notebook</a>{% endif %}</li>
+							<li><a href="./guides">All guides</a> &middot; <a href="./blog">All posts</a></li>
 						</ul>
 					</div>
 
@@ -379,8 +377,7 @@ _________________________________________
 
 	<script src="js/dark.js?version=0.12" defer></script>
 	<script src="js/gist-loader.js" defer></script>
-	<script src="js/kudos.js" defer></script>
-	<script src="js/status-updates.js?v=4" defer></script>
+	<script src="js/status-updates.js?v=5" defer></script>
 	<script src="js/copy-feedback.js" defer></script>
 	<script src="js/copy-email.js" defer></script>
 	<script>

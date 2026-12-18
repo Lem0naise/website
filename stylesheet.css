@@ -629,16 +629,6 @@ html.dark-mode .project-more-link {
 
 /* Status Update Styles */
 
-@keyframes glow {
-	from {
-		text-shadow: 0 0 0px var(--accent);
-	}
-
-	to {
-		text-shadow: 0 0 8px var(--accent-light);
-	}
-}
-
 .smaller {
 	padding: 20px;
 }
@@ -966,39 +956,7 @@ body.portfolio-page .content-section {
 	}
 }
 
-/* Clap Counter */
-
-.kudos-count {
-	font-weight: 700;
-	color: var(--accent-light);
-	transition: color 0.5s;
-}
-
-.about-intro ul li:hover .kudos-count {
-	color: white;
-	animation: none;
-	filter: none;
-}
-
-/* ── Kudos widget (shared) ─────────────────────────────── */
-
-.kudos-widget {
-	user-select: none;
-	transition: transform 0.3s ease;
-}
-
-.kudos-widget:active {
-	transform: scale(0.94);
-}
-
-/* Optional label text inside button kudos widget */
-.kudos-label {
-	color: var(--text-light);
-	font-weight: 500;
-	margin-right: 6px;
-}
-
-/* ── Navbar kudos button ───────────────────────────────── */
+/* ── Content visibility ────────────────────────────────── */
 .content-section {
 	/* default: no content-visibility to avoid above-fold layout jumps */
 }
@@ -1007,47 +965,6 @@ body.portfolio-page .content-section {
 #contact-info {
 	content-visibility: auto;
 	contain-intrinsic-size: auto 500px;
-}
-
-/* ── End-of-post kudos banner ───────────────────────────── */
-
-.post-kudos-inner {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	padding: 14px 28px;
-	border-radius: 99px;
-	border: 1.5px solid var(--accent-light);
-	background: var(--accent-soft);
-	cursor: pointer;
-	font-size: 15px;
-	font-weight: 500;
-	color: var(--text);
-	transition: all 0.25s ease;
-	user-select: none;
-	box-shadow: 0 2px 8px var(--card-shadow);
-}
-
-.post-kudos-inner:hover {
-	background: var(--accent-soft);
-	border-color: var(--accent);
-	transform: translateY(-3px) scale(1.03);
-	box-shadow: 0 8px 20px var(--hover-shadow);
-}
-
-.post-kudos-inner:active {
-	transform: scale(0.97);
-}
-
-.post-kudos-inner .kudos-num {
-	font-weight: 700;
-	color: var(--accent-light);
-	animation: glow 2s ease-in-out infinite alternate;
-}
-
-.post-kudos-inner .kudos-cta {
-	color: var(--text-light);
-	font-size: 14px;
 }
 
 /* ══════════════════════════════════════════════════════

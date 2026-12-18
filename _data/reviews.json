@@ -1,0 +1,50 @@
+[
+  {
+    "catalogId": "m17cp0zvzkws5ahqsvys4p20318m5fr1",
+    "creator": "Michel Gondry",
+    "dateWatched": 1797249600000,
+    "excerpt": "Jim Carrey excels in a dramatic role once again, in a film where we are reminded that memories of our bad choices help us learn not to repeat those bad choices, and that those who forget them are doomed to repeat them. Everything which happens to us builds us as a person and remo",
+    "headRating": 5,
+    "heartRating": 4,
+    "posterUrl": "https://image.tmdb.org/t/p/w300/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg",
+    "publishedAt": 1797551149389.4504,
+    "ratingSystem": "head_heart",
+    "reviewId": "md72zxjz538s1rm6sk1hhdc5k18m8x2e",
+    "title": "Eternal Sunshine of the Spotless Mind",
+    "type": "movie",
+    "username": "indigo",
+    "url": "https://headandheart.app/r/md72zxjz538s1rm6sk1hhdc5k18m8x2e"
+  },
+  {
+    "catalogId": "m1772znp2wh6nhg8210dcn7jed8m4xgp",
+    "creator": "Jim Sharman",
+    "dateWatched": 1770724800000,
+    "excerpt": "On a cool June evening in 1973 at the Royal Court Theatre’s tiny Upstairs space in London, you could have watched the very first performance of Richard O’Brien’s They Came From Denton High, which later became The Rocky Horror Show. It was conceived as an affectionate homage to B-",
+    "headRating": 2,
+    "heartRating": 5,
+    "posterUrl": "https://image.tmdb.org/t/p/w300/3pyE6ZqDbuJi7zrNzzQzcKTWdmN.jpg",
+    "publishedAt": 1797550487573.5354,
+    "ratingSystem": "head_heart",
+    "reviewId": "md712q7j04kkz0ssykt87mzny98m8b8p",
+    "title": "The Rocky Horror Picture Show",
+    "type": "movie",
+    "username": "indigo",
+    "url": "https://headandheart.app/r/md712q7j04kkz0ssykt87mzny98m8b8p"
+  },
+  {
+    "catalogId": "m17cfz0kc26gcwp0zam5dyebfx8m5dvm",
+    "creator": "Dag Johan Haugerud",
+    "dateWatched": 1792580400000,
+    "excerpt": "Dreams is an exploration of how literature can shape love and obsession, and how the stories we immerse ourselves in can obscure our reality. Haugerud explores this through the relationship between Johanne, a teenager from Oslo, and her teacher, Johanna.\n\nThe film opens to Johann",
+    "headRating": 5,
+    "heartRating": 4,
+    "posterUrl": "https://image.tmdb.org/t/p/w300/ctBhKsd2AGlubApDf7VogbFKRlG.jpg",
+    "publishedAt": 1797550318831.5842,
+    "ratingSystem": "head_heart",
+    "reviewId": "md7fdfrxn0es5ytntfr1fgpvcx8m9qe3",
+    "title": "Dreams",
+    "type": "movie",
+    "username": "indigo",
+    "url": "https://headandheart.app/r/md7fdfrxn0es5ytntfr1fgpvcx8m9qe3"
+  }
+]

@@ -146,7 +146,6 @@ class StatusUpdates {
         this.ascWLbls   = document.querySelectorAll('.asc-w-lbl');
         this.ascWSkies  = document.querySelectorAll('.asc-w-sky');
         this.ascTemps   = document.querySelectorAll('.asc-temp');
-        this.ascKudos   = document.querySelectorAll('.asc-kudos');
         this.ascStreaks = document.querySelectorAll('.asc-streak');
         this.ascLasts   = document.querySelectorAll('.asc-last');
         this.desktopRoom = document.getElementById('ascii-room');
@@ -216,7 +215,6 @@ class StatusUpdates {
         this.applyCurrentlyDoing();
         this.applyWeatherStatus();
         this.applySpotifyStatus();
-        this.initKudos();
 
         this.setInterval(() => {
             if (document.hidden) return;
@@ -227,15 +225,6 @@ class StatusUpdates {
             if (document.hidden) return;
             this.applySpotifyStatus();
         }, 60000);
-    }
-
-    initKudos() {
-        var self = this;
-        if (window.fetchTotalCount) {
-            window.fetchTotalCount().then(function (total) {
-                self.updateAsciiFields(self.ascKudos, total.toLocaleString(), 10);
-            }).catch(function () {});
-        }
     }
 
     async getGistOverrides() {

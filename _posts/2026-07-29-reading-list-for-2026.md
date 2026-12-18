@@ -5,8 +5,7 @@ date: 2026-07-29 22:00:00 +0100
 author: Indigo Nolan
 permalink: /blog/reading-list-2026
 image: "https://images.squarespace-cdn.com/content/v1/59a83c18f9a61e9447f5900f/1506614263867-YKPXFXZ1DT58N45G2MZI/hurlingham-bookshop-5.jpg"
-tags: 
-  - review
+
 ---
 
 When I was a child, I read all the time, I would read between lessons, after school, on the weekends. When I got a phone, reading fell out of my life and no matter how much I tried, it never became the habit I wanted it to be. Doomscrolling and work took over my life, and I have noticeably felt the damage that did to my mental health and attention span. 
