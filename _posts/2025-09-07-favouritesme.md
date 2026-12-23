@@ -7,12 +7,13 @@ permalink: /favourites-me
 tags: 
     - coding
 manual_related: 
+    - /blog/head-and-heart-real-website
     - /blog/rating-systems-head-and-heart-and-favourites-me
     - /headandheart
 image: "/assets/imgs/excel.png"
 excerpt: "Why I built favourites.me to track books, films, and games in one place."
 ---
-*This is Part 1 of a 3-part post: [Part 2](blog/rating-systems-head-and-heart-and-favourites-me) - [Part 3](headandheart).*
+*This is Part 1 of a 4-part post: [Part 2](blog/rating-systems-head-and-heart-and-favourites-me) - [Part 3](headandheart).*
 
 ---
 I have always been a bit of a nerd about statistics and collecting data. I've kept a journal for over seven years, and I religiously track books I read, movies I watch, and games I play. Until about a year ago, I did what most people do and tracked my books and reviewed them on [Goodreads](https://www.goodreads.com), my movies on [Letterboxd](https://letterboxd.com), and my games on [Steam](https://store.steampowered.com). 

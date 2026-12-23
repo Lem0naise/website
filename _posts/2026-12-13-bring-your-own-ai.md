@@ -6,8 +6,8 @@ author: Indigo Nolan
 permalink: /blog/bring-your-own-ai
 image: /assets/imgs/cashcat-budget.png
 tags:
+    - computer-science
     - coding
-    - essay
 manual_related:
     - /cashcat-open-banking
     - /blog/monetising-cashcat-lemonsqueezy-supabase
