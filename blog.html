@@ -22,8 +22,18 @@ observations."
         {% endfor %}
         <a class="chip-link guides-chip" href="/guides">guides</a>
         <a class="chip-link guides-chip" href="https://headandheart.app/u/indigo/reviews" target="_blank" rel="noopener">reviews ↗</a>
+    </div>
+    {% if site.buttondown_username %}
+    <div class="blog-subscribe">
+        <span class="blog-subscribe-label">New posts by email</span>
+        {% include newsletter.html input_id="blog-newsletter-email" %}
         <a class="rss-btn" href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </div>
+    {% else %}
+    <div class="blog-subscribe">
+        <a class="rss-btn" href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+    {% endif %}
 </div>
 
 <div class="np-content">

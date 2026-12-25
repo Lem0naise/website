@@ -38,6 +38,8 @@
 	--font-main: 'Syne Mono';
 	--font-body: 'Montaga', Georgia, 'Times New Roman', serif;
 	--font-small: var(--font-body); /* alias — prefer --font-body */
+	--radius-card: 8px;
+	--radius-media: 4px;
 
 	/* Aliases used by blog, photos, and music stylesheets */
 	--title: var(--text);
@@ -190,11 +192,11 @@ main {
 	padding: 12px 20px;
 	background: var(--method-bg);
 	border: 1px solid var(--border);
-	border-radius: 12px;
+	border-radius: var(--radius-card);
 	color: var(--text);
 	text-decoration: none;
 	font-weight: 500;
-	transition: all 0.3s;
+	transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 	position: relative;
 	overflow: hidden;
 	cursor: pointer;
@@ -214,7 +216,6 @@ main {
 	display: inline-flex;
 }
 
-.contact-method::before,
 .download-link::before {
 	content: '';
 	position: absolute;
@@ -228,7 +229,6 @@ main {
 	transform: translateX(-100%);
 }
 
-.contact-method:hover,
 .download-link:hover {
 	color: white;
 	border-color: var(--accent);
@@ -236,7 +236,6 @@ main {
 	box-shadow: 0 10px 25px rgba(139, 90, 131, 0.3);
 }
 
-.contact-method:hover::before,
 .download-link:hover::before {
 	transform: translateX(0);
 }
@@ -289,7 +288,7 @@ main {
 	display: flex;
 	flex-direction: column;
 	margin-top: 0;
-	margin-bottom: 40px;
+	margin-bottom: 36px;
 }
 
 .portfolio-header {
@@ -351,16 +350,16 @@ html.dark-mode .portfolio-intro .project-more-link {
 }
 
 .content-section .projects-group-label--spaced {
-	margin-top: 40px;
+	margin-top: 32px;
 }
 
 .project-entry {
-	padding: 26px 0;
+	padding: 20px 0;
 	border-bottom: none;
 }
 
 .project-entry:first-child {
-	padding-top: 12px;
+	padding-top: 8px;
 }
 
 .project-entry:last-child {
@@ -368,14 +367,14 @@ html.dark-mode .portfolio-intro .project-more-link {
 }
 
 .project-body {
-	margin: 0 0 16px;
+	margin: 0 0 12px;
 }
 
 .project-summary {
 	margin: 0;
 	font-family: var(--font-body);
-	font-size: 19px;
-	line-height: 1.65;
+	font-size: 18px;
+	line-height: 1.6;
 	color: var(--text);
 }
 
@@ -409,25 +408,29 @@ html.dark-mode .project-more-link {
 
 .project-thumb-link {
 	display: block;
-	max-width: min(100%, 420px);
+	max-width: min(100%, 340px);
 	line-height: 0;
 }
 
 .project-thumb {
 	display: block;
 	width: 100%;
+	aspect-ratio: 16 / 9;
 	height: auto;
-	max-height: 200px;
 	object-fit: cover;
-	object-position: top;
-	border-radius: 6px;
+	object-position: center;
+	border-radius: var(--radius-media);
 	border: 1px solid var(--border);
 	background: var(--accent-soft);
-	transition: opacity 0.2s ease;
+	transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
 .project-thumb-link:hover .project-thumb {
 	opacity: 0.9;
+}
+
+html.dark-mode .project-thumb {
+	filter: brightness(0.92) contrast(1.02);
 }
 
 @media (min-width: 900px) {
@@ -439,8 +442,8 @@ html.dark-mode .project-more-link {
 
 	.project-entry {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
-		gap: 28px 36px;
+		grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+		gap: 20px 30px;
 		align-items: start;
 	}
 
@@ -451,10 +454,6 @@ html.dark-mode .project-more-link {
 	.project-thumb-link {
 		max-width: none;
 		width: 100%;
-	}
-
-	.project-thumb {
-		max-height: 180px;
 	}
 }
 
@@ -657,50 +656,19 @@ html.dark-mode .project-more-link {
 
 /* Section Separators */
 .section-separator {
-	height: 4px;
-	background: linear-gradient(90deg, transparent, var(--border), transparent);
-	margin-right: auto;
-	margin-left: auto;
-	margin-bottom: 40px;
-	max-width: 80%;
-	position: relative;
-	overflow: hidden;
-	border-radius: 5px;
-}
-
-.section-separator::before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-
-	transform: translateX(-100%);
-	width: 100%;
-	height: 100%;
-	background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
-	animation: shimmer 8s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-	0% {
-		transform: translateX(-100%);
-	}
-
-	50% {
-		transform: translateX(100%);
-	}
-
-	100% {
-		transform: translateX(-100%);
-	}
+	height: 1px;
+	background: var(--border);
+	margin: 0 auto;
+	max-width: 960px;
+	border-radius: 0;
 }
 
 /* Enhanced separator for mobile */
 @media (max-width: 768px) {
 
 	.section-separator {
-		margin: 20px auto;
-		max-width: 90%;
+		margin: 0 auto;
+		max-width: 92%;
 	}
 }
 
@@ -789,8 +757,8 @@ html.dark-mode .project-more-link {
 		font-size: 15px;
 	}
 
-	.project-thumb {
-		max-height: 160px;
+	.project-thumb-link {
+		max-width: min(100%, 320px);
 	}
 
 }
@@ -815,9 +783,9 @@ body.portfolio-page .content-section {
 }
 
 .playground-strip {
-	max-width: 920px;
+	max-width: 960px;
 	margin: 48px auto 0;
-	padding: 28px 8px 0;
+	padding: 28px 0 0;
 	border-top: 1px solid var(--border);
 }
 
@@ -826,7 +794,7 @@ body.portfolio-page .content-section {
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 16px;
-	margin-bottom: 14px;
+	margin-bottom: 12px;
 }
 
 .playground-label {
@@ -853,33 +821,58 @@ body.portfolio-page .content-section {
 
 .playground-links {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 10px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 4px 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.playground-links li {
+	min-width: 0;
 }
 
 .playground-links a {
 	display: flex;
-	flex-direction: column;
-	gap: 3px;
-	padding: 12px 14px;
-	border: 1px solid var(--border);
-	border-radius: 6px;
-	background: var(--card-bg);
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 12px;
+	padding: 3px 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	font-family: var(--font-main), monospace;
+	font-size: 13px;
+	line-height: 1.5;
 	text-decoration: none;
 	color: var(--text);
-	transition: border-color 0.2s ease, background 0.2s ease;
+	transition: color 0.2s ease;
 }
 
-.playground-links a:hover {
-	border-color: var(--accent-light);
-	background: var(--accent-soft);
+.playground-links a:hover,
+.playground-links a:focus-visible {
+	color: var(--accent);
+}
+
+html.dark-mode .playground-links a:hover,
+html.dark-mode .playground-links a:focus-visible {
+	color: var(--accent-light);
 }
 
 .playground-tool-name {
-	font-family: var(--font-main), monospace;
-	font-size: 14px;
 	font-weight: 600;
 	color: var(--text);
+	text-decoration: underline;
+	text-decoration-color: var(--border);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.playground-links a:hover .playground-tool-name,
+.playground-links a:focus-visible .playground-tool-name {
+	color: inherit;
+	text-decoration-color: currentColor;
 }
 
 .playground-tool-desc {
@@ -892,11 +885,20 @@ body.portfolio-page .content-section {
 @media (max-width: 768px) {
 	.playground-strip {
 		margin-top: 32px;
-		padding: 22px 8px 0;
+		padding: 22px 0 0;
 	}
 
 	.playground-links {
 		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+}
+
+@media (max-width: 480px) {
+	.playground-links a {
+		flex-direction: column;
+		gap: 1px;
+		padding: 5px 0;
 	}
 }
 
@@ -1205,14 +1207,20 @@ sup[id^="fnref"] a:hover {
 }
 
 .contact-method {
-	border-radius: 10px;
+	border-radius: var(--radius-card);
 	padding: 11px 18px;
 	box-shadow: none;
 }
 
-.contact-method:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 6px 16px var(--card-shadow);
+.contact-method:hover,
+.contact-method:focus-visible {
+	background: var(--accent-soft);
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.contact-method:focus-visible {
+	border-radius: var(--radius-card);
 }
 
 .contact-method .project-icon {
@@ -1221,8 +1229,9 @@ sup[id^="fnref"] a:hover {
 	transition: fill 0.2s ease;
 }
 
-.contact-method:hover .project-icon {
-	fill: white;
+.contact-method:hover .project-icon,
+.contact-method:focus-visible .project-icon {
+	fill: var(--accent);
 }
 
 html.dark-mode .contact-info-section {
@@ -1236,12 +1245,21 @@ html.dark-mode .contact-method {
 	border-color: rgba(252, 250, 243, 0.12);
 }
 
+html.dark-mode .contact-method:hover,
+html.dark-mode .contact-method:focus-visible {
+	background: var(--accent-soft);
+	border-color: var(--accent-light);
+	color: var(--accent-light);
+	outline-color: var(--accent-light);
+}
+
 html.dark-mode .contact-method .project-icon {
 	fill: var(--accent-light);
 }
 
-html.dark-mode .contact-method:hover .project-icon {
-	fill: white;
+html.dark-mode .contact-method:hover .project-icon,
+html.dark-mode .contact-method:focus-visible .project-icon {
+	fill: var(--accent-light);
 }
 
 @media (max-width: 768px) {

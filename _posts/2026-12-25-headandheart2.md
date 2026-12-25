@@ -9,7 +9,7 @@ manual_related:
     - /headandheart
     - /blog/rating-systems-head-and-heart-and-favourites-me
     - /favourites-me
-image: /assets/imgs/headandheart.webp
+image: /assets/imgs/head-and-heart-ui.webp
 excerpt: "I broke my own rule, designed a 2D rating dial and added social features without destroying my site."
 ---
 

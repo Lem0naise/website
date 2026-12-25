@@ -4,7 +4,7 @@ title: "Bring Your Own AI is the future"
 date: 2026-12-13 01:00:00 +0000
 author: Indigo Nolan
 permalink: /blog/bring-your-own-ai
-image: /assets/imgs/cashcat-budget.png
+image: /assets/imgs/pokemcp-og.webp
 tags:
     - computer-science
     - coding

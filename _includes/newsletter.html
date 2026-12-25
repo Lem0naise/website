@@ -1,0 +1,7 @@
+{% assign newsletter_input_id = include.input_id | default: 'newsletter-email' %}
+<form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown_username | escape }}" method="post" target="_blank">
+    <label class="sr-only" for="{{ newsletter_input_id }}">Email address</label>
+    <input id="{{ newsletter_input_id }}" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+    <input type="hidden" name="embed" value="1">
+    <button type="submit">Subscribe</button>
+</form>

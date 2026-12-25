@@ -14,14 +14,16 @@ description: "Short technical how-to guides and troubleshooting notes by Indigo 
 </div>
 
 <div class="stream-container">
-    <div id="tils-list">
+    <div class="blog-list" id="tils-list" aria-label="Guides">
         {% assign sorted_tils = site.tils | sort: 'date' | reverse %}
         {% for til in sorted_tils %}
-        <article class="blog-post">
-            <h3><a href="{{ til.url | relative_url }}">{{ til.title }}</a></h3>
-            <span class="post-information">{{ til.date | date: "%-d %b %Y" }}</span>
-            <span class="post-information">{{ til.tags | join: ', ' }}</span>
-        </article>
+        <a class="blog-list-item" href="{{ til.url | relative_url }}">
+            <span class="blog-list-date">{{ til.date | date: "%-d %b %Y" }}</span>
+            <div class="blog-list-main">
+                <h3>{{ til.title }}</h3>
+                <span class="np-meta">{{ til.tags | join: ', ' }}</span>
+            </div>
+        </a>
         {% endfor %}
     </div>
 </div>

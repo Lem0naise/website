@@ -13,9 +13,9 @@ permalink: /
 	<link rel="preload" href="/fonts/syne-mono-v15-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="/assets/imgs/montenegro/horseback.webp" as="image">
 	<title>Indigo Nolan: CS Student &amp; Developer</title>
-	<link rel="stylesheet" href="stylesheet.css?version=0.42">
+	<link rel="stylesheet" href="stylesheet.css?version=0.45">
 	<link rel="stylesheet" href="assets/room.css?version=0.13">
-	<link rel="stylesheet" href="assets/walk.css?version=0.38">
+	<link rel="stylesheet" href="assets/walk.css?version=0.49">
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
 	<script src="/js/dark-init.js"></script>
 	<link rel="canonical" href="https://indigo.spot/">
@@ -170,7 +170,7 @@ permalink: /
 					<div class="about-projects-grid" role="list" aria-labelledby="about-projects-heading">
 						<a class="mini-project" role="listitem" href="https://www.climatestorieslibrary.com" target="_blank" rel="noopener">
 							<img class="mini-project-thumb" src="/blog/whyibuilt/imgs/csl3.webp" alt=""
-								width="2352" height="950" loading="lazy" decoding="async">
+								width="1200" height="630" loading="lazy" decoding="async">
 							<span class="mini-project-body">
 								<span class="mini-project-name">Climate Stories Library</span>
 								<span class="mini-project-desc">Climate change videos from around the world, plotted on an interactive map.</span>
@@ -276,8 +276,6 @@ _________________________________________
 			</div>
 		</section>
 
-		<div class="section-separator" aria-hidden="true"></div>
-
 		<!-- 4. About (more) -->
 		<section id="about-more" class="walk-section walk-about" aria-label="More about me">
 			<div class="walk-section-inner">
@@ -325,7 +323,7 @@ _________________________________________
 							{% for til in sorted_tils limit:3 %}
 							<li><a href="{{ til.url | relative_url }}">{{ til.title }}</a></li>
 							{% endfor %}
-							<li><a href="./guides">All guides</a> &middot; <a href="./blog">All posts</a></li>
+							<li><a href="./guides">All guides</a></li>
 						</ul>
 					</div>
 

@@ -7,6 +7,9 @@ image: "/assets/imgs/og-home.jpg"
 baseurl: ""
 url: "https://indigo.spot"
 
+# Buttondown newsletter username (https://buttondown.com/<username>)
+buttondown_username: "indigo"
+
 collections:
   tils:
     output: true
