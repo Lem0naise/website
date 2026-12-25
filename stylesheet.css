@@ -358,6 +358,12 @@ html.dark-mode .portfolio-intro .project-more-link {
 	border-bottom: none;
 }
 
+.project-entry::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+
 .project-entry:first-child {
 	padding-top: 8px;
 }
@@ -367,7 +373,7 @@ html.dark-mode .portfolio-intro .project-more-link {
 }
 
 .project-body {
-	margin: 0 0 12px;
+	margin: 0;
 }
 
 .project-summary {
@@ -408,7 +414,10 @@ html.dark-mode .project-more-link {
 
 .project-thumb-link {
 	display: block;
-	max-width: min(100%, 340px);
+	float: right;
+	width: 240px;
+	max-width: 40%;
+	margin: 0 0 12px 28px;
 	line-height: 0;
 }
 
@@ -438,22 +447,6 @@ html.dark-mode .project-thumb {
 	.content-section .projects-group-label,
 	.projects-list {
 		max-width: 960px;
-	}
-
-	.project-entry {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
-		gap: 20px 30px;
-		align-items: start;
-	}
-
-	.project-body {
-		margin: 0;
-	}
-
-	.project-thumb-link {
-		max-width: none;
-		width: 100%;
 	}
 }
 
@@ -752,15 +745,6 @@ html.dark-mode .project-thumb {
 	.content-section h2 {
 		font-size: 28px;
 	}
-
-	.project-summary {
-		font-size: 15px;
-	}
-
-	.project-thumb-link {
-		max-width: min(100%, 320px);
-	}
-
 }
 
 .all-projects {
@@ -779,6 +763,36 @@ body.portfolio-page .content-section {
 
 	.portfolio-header {
 		padding-bottom: 14px;
+	}
+
+	.project-entry {
+		display: block;
+		padding: 16px 0;
+	}
+
+	.project-entry:first-child {
+		padding-top: 8px;
+	}
+
+	.project-thumb-link {
+		float: left;
+		width: 112px;
+		max-width: none;
+		margin: 2px 14px 6px 0;
+	}
+
+	.project-thumb {
+		width: 112px;
+		height: auto;
+	}
+
+	.project-body {
+		margin: 0;
+	}
+
+	.project-summary {
+		font-size: 15px;
+		line-height: 1.55;
 	}
 }
 
