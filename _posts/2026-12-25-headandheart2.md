@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Turning Head & Heart into a real website"
-date: 2026-12-23 11:15:00 +0100
+date: 2026-12-25 11:15:00 +0100
 author: Indigo Nolan
 permalink: /blog/head-and-heart-real-website
 tags: coding
@@ -38,7 +38,7 @@ I don't actually feel guilty about breaking my Part 1 rule - because the rule wa
 
 ## A 2D rating you can actually read
 
-One of the hardest problems I've found with our two-axis rating isn't actually the logic, it's the UI. In the original version of the site, showing a Head & Heart score meant literally writing `Head: 4 Heart: 5` under every review. That was way too cluttered. I then progressed to symbols, small numbers, and then an averaged score out of 5 prominently. This worked for a while, until I suddenly realised that this undid the entire point of [Part 2](/blog/rating-systems-head-and-heart-and-favourites-me). Putting a single number next to a film immediately pulls your brain back into 1 dimensional thinking, where the differences between Head and Heart flatten back into a meaningless `3/5`. 
+One of the hardest problems I've found with our two-axis rating isn't actually the logic, it's the UI. In the original version of the site, showing a Head & Heart score meant literally writing `Head: 4 Heart: 5` under every review. That was way too cluttered. I then progressed to symbols, small numbers, and then an averaged score out of 5 prominently. This worked for a while, until I suddenly realised that this undid the entire point of [Part 2](/blog/rating-systems-head-and-heart-and-favourites-me). Putting a single number next to a film immediately pulls your brain back into one-dimensional thinking, where the differences between Head and Heart flatten back into a meaningless `3/5`. 
 
 So, I killed this, and replaced it with a segmented dual-arc dial instead:
 
@@ -48,11 +48,11 @@ The dual-arc dial
 
 The left half of the dial represents 'Head' and the right half represents 'Heart'. Now a lopsided dial can convey a visual meaning of 'guilty pleasure' or 'brilliant film I wouldn't recommend to anybody' without a word of explanation.
 
-Of course, this does leave another headache in onboarding - what happens when you import 400 star-ratings from Letterboxd? Well, you can edit each of the ratings and turn them into Head & Heart, that works, but it's a tall order. So, there's now a re-rating queue you can visit in settings any time. You can chip away at your backlog a few films at a time whenever you have five minutes to spare. Also, you don't need to if you don't want to! You can keep all your past ratings in 5-star or /10 formats, and just use the Head & Heart system going forward - nothing will break and everything is compatible.
+Of course, this does leave another headache in onboarding - what happens when you import 400 star-ratings from Letterboxd? Well, you can edit each of the ratings and turn them into Head & Heart, that works, but it's a tall order. So, there's now a re-rating queue you can visit in settings any time. You can chip away at your backlog a few films at a time whenever you have five minutes to spare. Also, you don't need to if you don't want to! You can keep all your past ratings in 5-star or out-of-10 formats, and just use the Head & Heart system going forward - nothing will break and everything is compatible.
 
 ## Adding 'social' elements without becoming Goodreads
 
-Another aspect of my original design was privacy. Your reviews were yours-only by default. I don't like one-liner jokes masquerading as reviews, or for that matter the pressure to perform for strangers!
+Another aspect of my original design was privacy. Your reviews were yours only by default. I don't like one-liner jokes masquerading as reviews, or for that matter the pressure to perform for strangers!
 
 At the same time, however, connecting with your *actual* friends and seeing what they thought of a film is genuinely useful and fun. So, when Kai and I built the friend system, we designed it around a non-intrusive and opt-in vision. 
 
@@ -62,23 +62,23 @@ The view on a movie your friend has watched too
 
 You can even sort your friends' ratings by 'rating difference' - which is the best way to discover which of your friends has the opposite taste to you and to get some recommendations. 
 
-Owned public reviews is one of my favourite additions that I made. If you do decide to write a proper review you're proud of, you can opt in to publish that review at a stable public URL. At that URL, you can export an RSS feed, and even a public JSON, so you can pull your Head & Heart reviews straight onto your personal website! I love the open web. 
+One of my favourite additions is public reviews. If you do decide to write a proper review you're proud of, you can opt in to publish that review at a stable public URL. Your public archive also has an RSS feed and JSON, so you can put your Head & Heart reviews straight onto your personal website! I love the open web. 
 
 
 
-## Some other features that people asked for
+## Some other features people asked for
 
 Once two or three people actually started using the site, it became painfully obvious where my 'statistics nerd' assumptions clashed with most people's behaviour of consuming media. 
 
 Some features that came directly from user feedback:
 
-* Did Not Finish status. Sometimes you 'finish' a book but it was so bad that it resulted in you either having to delete it from in progress, or giving it a brutal 0/0 review - which felt harsh.
+* Did Not Finish status. Sometimes you 'finish' a book that was so bad you'd either have to delete it from in-progress or give it a brutal 0/0 review - which felt harsh.
 * 'Pick for me' from your wishlist
 * Public lists: allowing you to make custom lists for genre or topic and share them with friends!
 * Goals: things like '10 books in 2026' are always fun
 * Wrapped: Every app seems to add a yearly wrapped nowadays, so why shouldn't Head & Heart?
 
-![](/assets/imgs/headandheart2/wrapped.png)
+![Head & Heart 2026 Wrapped](/assets/imgs/headandheart2/wrapped.png)
 2026 Wrapped 
 {: .caption}
 
