@@ -673,13 +673,14 @@ html.dark-mode .walk-cover--warm .walk-hero-scrim {
 .warm-topbar {
 	position: relative;
 	z-index: 4;
-	width: min(1480px, 100%);
+	width: 100%;
+	max-width: 1280px;
 	margin: 0 auto;
-	padding: 28px 40px 0;
+	padding: 14px 24px;
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: space-between;
-	gap: 24px;
+	gap: 16px;
 	animation: walk-hero-in 0.7s ease both;
 }
 
@@ -710,11 +711,11 @@ html.dark-mode .walk-cover--warm .walk-hero-scrim {
 .warm-pill-nav {
 	display: inline-flex;
 	align-items: center;
-	gap: 20px;
+	gap: 2px;
 	margin: 0;
 	width: auto;
 	max-width: none;
-	padding: 9px 15px 9px 20px;
+	padding: 5px 6px;
 	border-radius: 999px;
 	background: var(--cover-nav-bg);
 	border: 1px solid var(--cover-nav-border);
@@ -724,47 +725,73 @@ html.dark-mode .walk-cover--warm .walk-hero-scrim {
 }
 
 .warm-pill-nav .hero-nav-card {
-	padding: 2px 0;
+	padding: 6px 12px;
 	background: transparent;
 	border: none;
-	border-bottom: 1.5px solid transparent;
-	border-radius: 0;
+	border-radius: 999px;
 	backdrop-filter: none;
 	-webkit-backdrop-filter: none;
 	flex-direction: row;
+	transition: background 0.2s ease, color 0.2s ease;
 }
 
 .warm-pill-nav .hero-nav-card:hover,
 .warm-pill-nav .hero-nav-card:focus-visible {
-	background: transparent;
+	background: var(--accent-soft);
 	transform: none;
-	border-bottom-color: var(--accent);
+}
+
+.warm-pill-nav .hero-nav-card:hover .hero-nav-label,
+.warm-pill-nav .hero-nav-card:focus-visible .hero-nav-label {
+	color: var(--accent);
+}
+
+html.dark-mode .warm-pill-nav .hero-nav-card:hover .hero-nav-label,
+html.dark-mode .warm-pill-nav .hero-nav-card:focus-visible .hero-nav-label {
+	color: var(--accent-light);
 }
 
 .warm-pill-nav .hero-nav-label {
 	font-size: 14px;
 	font-weight: 400;
-	letter-spacing: 0.03em;
+	line-height: 1.2;
+	letter-spacing: 0;
 	color: var(--text);
+	transition: color 0.2s ease;
 }
 
 .warm-pill-sep {
 	width: 1px;
 	height: 16px;
+	margin: 0 4px;
 	background: var(--cover-card-border);
 	flex-shrink: 0;
 }
 
 .warm-theme-btn {
-	padding: 3px;
-	opacity: 0.82;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	opacity: 1;
+	border-radius: 50%;
 	color: var(--text);
+	transition: background 0.2s ease, color 0.2s ease;
 }
 
 .warm-theme-btn:hover,
 .warm-theme-btn:focus-visible {
 	opacity: 1;
 	color: var(--accent);
+	background: var(--accent-soft);
+	transform: none;
+}
+
+html.dark-mode .warm-theme-btn:hover,
+html.dark-mode .warm-theme-btn:focus-visible {
+	color: var(--accent-light);
 }
 
 .warm-theme-btn svg {
@@ -775,9 +802,10 @@ html.dark-mode .walk-cover--warm .walk-hero-scrim {
 .warm-bottom-cue {
 	position: relative;
 	z-index: 4;
-	width: min(1480px, 100%);
+	width: 100%;
+	max-width: 1280px;
 	margin: 0 auto;
-	padding: 0 40px 28px;
+	padding: 0 24px 28px;
 }
 
 .warm-scroll-link {
@@ -876,9 +904,9 @@ html.dark-mode .warm-bio-card a:focus-visible {
 	.walk-cover--warm #about .walk-section-inner {
 		display: flex;
 		justify-content: flex-end;
-		width: min(1480px, 100%);
-		max-width: none;
-		padding: 0 40px 32px;
+		width: 100%;
+		max-width: 1280px;
+		padding: 0 24px 32px;
 	}
 
 	.walk-cover--warm #about .about-intro {
@@ -889,21 +917,12 @@ html.dark-mode .warm-bio-card a:focus-visible {
 }
 
 @media (max-width: 1080px) and (min-width: 861px) {
-	.warm-topbar {
-		padding: 22px 28px 0;
-	}
-
-	.warm-pill-nav {
-		gap: 14px;
-		padding: 8px 13px 8px 16px;
-	}
-
 	.warm-bottom-cue {
-		padding: 0 28px 22px;
+		padding: 0 24px 22px;
 	}
 
 	.walk-cover--warm #about .walk-section-inner {
-		padding: 0 28px 22px;
+		padding: 0 24px 22px;
 	}
 
 	.walk-cover--warm #about .about-intro {
@@ -948,7 +967,8 @@ html.dark-mode .warm-bio-card a:focus-visible {
 	}
 
 	.warm-pill-nav .hero-nav-card,
-	.warm-pill-sep {
+	.warm-pill-nav .warm-pill-sep,
+	.warm-pill-nav .warm-github-link {
 		display: none;
 	}
 

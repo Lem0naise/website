@@ -1375,7 +1375,7 @@ html.dark-mode .site-pill-link.is-active:focus-visible {
 	color: #242022;
 }
 
-.site-home-link {
+.site-pill-nav .site-home-link {
 	display: none;
 }
 
@@ -1461,7 +1461,7 @@ html.dark-mode .site-theme-btn:focus-visible {
 		padding: 4px 5px;
 	}
 
-	.site-home-link {
+	.site-pill-nav .site-home-link {
 		display: inline-flex;
 		width: 30px;
 		height: 30px;
