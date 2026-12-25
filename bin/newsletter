@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Wrapper so the newsletter script runs with the repo's bundled gems.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec bundle exec ruby bin/newsletter.rb "$@"

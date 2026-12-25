@@ -1,0 +1,68 @@
+name: Newsletter
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "_posts/**"
+      - "bin/newsletter"
+      - "bin/newsletter.rb"
+      - ".github/workflows/newsletter.yml"
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "Post path or filename under _posts/"
+        required: true
+        type: string
+      mode:
+        description: "Create/update a draft, or send it now"
+        required: true
+        default: draft
+        type: choice
+        options:
+          - draft
+          - send
+      dry_run:
+        description: "Preview without calling Buttondown"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - name: Announce new post
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event.after }}
+          MANUAL_POST: ${{ inputs.post }}
+          MANUAL_MODE: ${{ inputs.mode }}
+          MANUAL_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            args=("$MANUAL_MODE")
+            if [ "$MANUAL_DRY_RUN" = "true" ]; then
+              args+=(--dry-run)
+            fi
+            bin/newsletter "${args[@]}" "$MANUAL_POST"
+          else
+            bin/newsletter from-push "$BEFORE_SHA" "$AFTER_SHA"
+          fi
