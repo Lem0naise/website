@@ -1,38 +1,20 @@
+/* Photography page — warm editorial photo grid */
 
-
-/* Photography intro section */
-
-.photo-intro {
-    text-align: left;
+.featured-photos.content-section {
     max-width: 1008px;
     margin: 0 auto;
-    padding: 0 24px;
-    box-sizing: border-box;
+    padding: 24px 24px 44px;
 }
 
-@media (max-width: 768px) {
-    .photo-intro {
-        padding: 0 16px;
-    }
-}
-
-.photo-intro h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--text-color);
-}
-
-/* Featured photos section */
-.featured-photos {
-    padding-top: 24px;
+.featured-photos > .section-content {
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
 }
 
 #photo-title {
-    max-width: 1008px;
-    margin: 0 auto;
-    padding: 0 24px;
-    box-sizing: border-box;
+    margin: 0 0 14px;
+    padding: 0;
     font-family: var(--font-main), monospace;
     font-size: clamp(32px, 3.6vw, 42px);
     font-weight: 700;
@@ -46,44 +28,92 @@ html.dark-mode #photo-title {
     color: var(--accent-light);
 }
 
-@media (max-width: 768px) {
-    #photo-title {
-        padding: 0 16px;
-    }
+.photo-intro {
+    max-width: 80ch;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--text-light);
+    text-align: left;
 }
+
+.photo-intro p {
+    margin: 0 0 10px;
+}
+
+.photo-intro p:last-child {
+    margin-bottom: 0;
+}
+
+.photo-intro a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.photo-intro a:hover,
+.photo-intro a:focus-visible {
+    color: var(--text);
+}
+
+html.dark-mode .photo-intro a {
+    color: var(--accent-light);
+}
+
+html.dark-mode .photo-intro a:hover,
+html.dark-mode .photo-intro a:focus-visible {
+    color: #fcfaf3;
+}
+
+.photo-license {
+    margin: 0 0 8px;
+}
+
+.photo-press {
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 84ch;
+}
+
+.photo-press a {
+    white-space: nowrap;
+}
+
+/* Photo grid */
 
 .photos-grid {
     column-count: 1;
-    column-gap: 12px;
-    /* Compact bento-box style */
-    margin-top: 0rem;
+    column-gap: 18px;
+    margin: 0;
 }
 
 .photo-item {
     break-inside: avoid;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    overflow: hidden;
+    margin-bottom: 20px;
     position: relative;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.photo-item:hover {
-    transform: scale(1.01);
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
 }
 
 .photo-container {
     width: 100%;
-    height: 100%;
     display: block;
     overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-media);
+    background: var(--accent-soft);
+    line-height: 0;
 }
 
 .photo-container a {
     display: block;
     width: 100%;
-    height: 100%;
+    line-height: 0;
+}
+
+.photo-container a:focus-visible {
+    outline-offset: -3px;
 }
 
 .photo-image {
@@ -91,119 +121,210 @@ html.dark-mode #photo-title {
     height: auto;
     display: block;
     object-fit: cover;
-    transition: transform 0.3s ease;
-    border-radius: 12px;
+    opacity: 1;
+    transition: opacity 0.2s ease;
 }
 
-.photo-item:hover .photo-image {
-    transform: scale(1.03);
+.photo-item:hover .photo-image,
+.photo-item:focus-within .photo-image {
+    opacity: 0.92;
 }
 
-/* Hide captions for denser layout */
+html.dark-mode .photo-image {
+    filter: brightness(0.92) contrast(1.02);
+}
+
 .photo-content {
+    padding: 8px 2px 0;
+}
+
+.photo-content h3 {
+    margin: 0;
+    font-family: var(--font-main), monospace;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+}
+
+.photo-location {
+    margin: 2px 0 0;
+    font-family: var(--font-main), monospace;
+    font-size: 10.5px;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+.photo-description {
+    margin: 4px 0 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-light);
+}
+
+.photo-description a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+html.dark-mode .photo-description a {
+    color: var(--accent-light);
+}
+
+.photo-content p:empty,
+.photo-content h3:empty {
     display: none;
 }
 
-/* Flickr section */
-.flickr-section {
-    padding: 5px 0;
+/* Flickr CTA */
+
+.flickr-section.content-section {
+    max-width: 1008px;
+    margin: 0 auto;
+    padding: 44px 24px 48px;
     text-align: center;
 }
 
 .flickr-link-container {
-    max-width: 500px;
+    max-width: 600px;
     margin: 0 auto;
 }
 
 .flickr-link-container h2 {
-    font-size: 1.8rem;
+    margin: 0 0 12px;
+    font-family: var(--font-main), monospace;
+    font-size: clamp(23px, 2.4vw, 28px);
     font-weight: 600;
-    margin-bottom: 1rem;
-    color: var(--text-color);
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+html.dark-mode .flickr-link-container h2 {
+    color: var(--accent-light);
 }
 
 .flickr-link-container p {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    line-height: 1.6;
+    max-width: 58ch;
+    margin: 0 auto 20px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text-light);
+}
+
+.flickr-link-container p a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+html.dark-mode .flickr-link-container p a {
+    color: var(--accent-light);
 }
 
 .flickr-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.875rem 1.5rem;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-card);
     background: var(--accent);
-    color: white;
+    color: #fcfaf3;
+    font-family: var(--font-main), monospace;
+    font-size: 14px;
+    line-height: 1.2;
     text-decoration: none;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: all 0.3s ease;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.flickr-link:hover {
-    background: var(--accent-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.flickr-link .project-icon {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-}
-
-.photo-intro {
-    margin-top: 10px;
-    line-height: 1.1;
-    font-size: 13px;
-    margin-bottom: 1.5rem;
-}
-
-.photo-license {
-    margin: 0 0 0.75rem;
-}
-
-.copy-attribution {
-    display: inline-block;
-    vertical-align: baseline;
-    margin-left: 0.4rem;
-    padding: 0.2rem 0.45rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--card-bg);
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
-}
-
-.copy-attribution:hover,
-.copy-attribution:focus-visible {
+.flickr-link:hover,
+.flickr-link:focus-visible {
     border-color: var(--accent);
+    background: var(--accent-soft);
     color: var(--accent);
 }
 
-/* Responsive design */
+html.dark-mode .flickr-link {
+    border-color: var(--accent-light);
+    background: var(--accent-light);
+    color: #242022;
+}
+
+html.dark-mode .flickr-link:hover,
+html.dark-mode .flickr-link:focus-visible {
+    border-color: var(--accent-light);
+    background: var(--accent-soft);
+    color: var(--accent-light);
+}
+
+.flickr-link .project-icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
 @media (min-width: 768px) {
+    .photos-grid {
+        column-count: 2;
+        column-gap: 18px;
+    }
+
+    .photo-item {
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .featured-photos.content-section {
+        padding: 20px 16px 32px;
+    }
 
     .photo-intro {
-        font-size: 16px;
-        margin-bottom: 1.5rem;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .photo-press {
+        font-size: 14px;
     }
 
     .photos-grid {
-        column-count: 2;
         column-gap: 12px;
     }
 
     .photo-item {
-        margin-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+    .flickr-section.content-section {
+        padding: 34px 16px 40px;
+    }
+
+    .flickr-link-container h2 {
+        font-size: 23px;
+    }
+
+    .flickr-link-container p {
+        font-size: 15px;
     }
 }
 
-@media (min-width: 1224px) {
-    .photo-intro h1 {
-        font-size: 3rem;
-    }
+/* JS-balanced masonry (row-first reading order, responsive column counts) */
+.photos-grid.is-masonry {
+    position: relative;
+    display: block;
+    column-count: auto;
+    column-gap: 0;
+    margin: 0;
+}
+
+.photos-grid.is-masonry .photo-item {
+    position: absolute;
+    margin: 0;
+    break-inside: auto;
 }
